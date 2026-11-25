@@ -1,0 +1,60 @@
+
+/* .Accueil {}
+
+.presentation {} */
+
+.bienvenue h1 {
+    margin: 2em;
+}
+#bienvenue-image {
+    width: 100%;
+}
+
+.catalog-shortcuts {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.catalog-shortcuts h3{
+    margin: 2em;
+}
+
+
+.catalog-option-container {
+    
+    margin: 3em;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+
+    justify-content: space-evenly;
+}
+
+
+.text-img-container {
+    display: flex;
+    flex-direction: row;
+
+    justify-content: end;
+    align-items: center;
+
+    background-color:rgb(232, 232, 232);
+
+    margin-bottom: 6em;
+}
+.text-img-container h3 {
+    margin: auto;
+}
+.img-container{
+    display: flex;
+    
+    max-width: 60vw;
+    max-height: 28em;
+    overflow: hidden;
+
+}
+
+.img-container img {
+    width: 100%;
+    min-height: 28em;
+}

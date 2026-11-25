@@ -1,0 +1,27 @@
+/*
+  Authors : Mudey Formation
+  Website : https://mudey.fr/
+  App Name : E-commerce with React.Js
+  Created At : 23/11/2026 10:33:40
+*/
+
+#navbar {
+  background-color: rgb(255, 255, 255);
+  margin: 0%;
+
+  padding: 1em;
+
+}
+
+.navbar-butons-container {
+  display: flex;
+  flex-direction: row;
+  justify-content: end;
+  gap: 1em;
+  /* flex-wrap: wrap; */
+  /* background-color: rgb(137, 255, 135); */
+}
+
+#nav-btn-menu {
+  margin-right: auto;
+}

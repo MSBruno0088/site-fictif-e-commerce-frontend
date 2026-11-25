@@ -1,0 +1,19 @@
+
+
+.image {
+    width: 100%;
+    min-height: 28em;
+}
+.image-container {
+    display: flex;
+    
+    max-width: 100vw;
+    max-height: 28em;
+    overflow: hidden;
+
+}
+.image-container h2{
+    position: absolute;
+    color: white;
+    margin: 1em;
+}
