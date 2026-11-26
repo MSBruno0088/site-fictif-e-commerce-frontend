@@ -1,5 +1,6 @@
 
 import { Dropdown } from "../components/Dropdown"
+import { ModalAbstration } from "../components/ModalAbstraction"
 
 export function Tests() {
     return (
@@ -55,6 +56,22 @@ export function Tests() {
             </div>
             </div>
 
+            
+            <ModalAbstration id="myModal" btnClass="btn btn-secondary"
+                trigger={<>Modal Abstraction</>}
+                header={<>header</>}
+                body={<>body</>}
+                footer={<>
+                    <button type="button" className="btn btn-secondary"
+                            data-bs-dismiss="modal">
+                                FECHAAAA
+                    </button>   
+                </>}
+            />
+
+            <div>
+                <p style={{textAlign: "center"}}>abc</p>
+            </div>
 
         </div>
     )

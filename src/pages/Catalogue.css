@@ -1,0 +1,38 @@
+
+
+.filters-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    padding: 2em;
+    gap: 2em;
+
+    font-size: large;
+
+}
+
+.items-display {
+    display: flex;
+    flex-direction: row;
+
+    justify-content: start;
+
+    flex-wrap: wrap;
+    max-width: 100vw;
+
+    gap: 1em;
+}
+.catalog-link {
+    text-decoration: none;
+    color: black;
+}
+.modal-fiche-trigger{
+    /*
+        <button></button> aligns the text at the center by default
+    */
+    /* important*/
+    text-align: start;
+    padding: 0px;
+    border: 0px;
+}

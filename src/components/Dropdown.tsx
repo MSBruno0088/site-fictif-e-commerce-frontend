@@ -6,17 +6,26 @@ interface DropdownProps {
     name?:string,
     elements?: Array<React.ReactNode>,
     autoclose?: string , // "outside", "inside", "true","false"
+    btnClass?: string,
+
 } 
 
 export function Dropdown(_props: DropdownProps) {
-    
+    let btnC: string = ""; 
+    if (_props.btnClass === undefined){
+        btnC = "btn btn-primary dropdown-toggle"
+    }
+    else {
+        btnC = _props.btnClass + " dropdown-toggle";
+    }
+
 
     return (
     
     <span className='dropdown' id={_props.id}>
         <div className="btn-group">
                 
-            <button className="btn btn-primary dropdown-toggle" data-bs-toggle='dropdown' 
+            <button className={btnC} data-bs-toggle='dropdown' 
                 aria-expanded="false" 
                 data-bs-auto-close={_props.autoclose}// important    
                 onClick={()=>{}}>

@@ -12,17 +12,17 @@ export function Accueil(): React.JSX.Element {
             {/* presentation */}
             <div className="bienvenue">
                 <h1>Bienvenues à ÉLÉGANCE MODE</h1>
-                <img id="bienvenue-image" src="assets/royalanwar-man.jpg" className="rounded" alt="" />
+                <img id="bienvenue-image" src="assets/accueil/royalanwar-man.jpg" className="rounded" alt="" />
             </div>
             
             {/* catalog-shortcuts */}
             <div className="catalog-shortcuts">
                 <h3>Où la mode gagne vie!</h3>
                 <div style={{display: "flex", justifyContent: "center"}}>
-                    <CategorySelectArea label="Enfants" imagePath="assets/enfants.jpg" />
-                    <CategorySelectArea label="Hommes" imagePath="assets/homme.jpg" />
-                    <CategorySelectArea label="Femmes" imagePath="assets/femme.jpg" />
-                    <CategorySelectArea label="Jeunes" imagePath="assets/jeunes.jpg" />
+                    <CategorySelectArea label="Enfants" imagePath="assets/accueil/enfants.jpg" />
+                    <CategorySelectArea label="Hommes" imagePath="assets/accueil/homme.jpg" />
+                    <CategorySelectArea label="Femmes" imagePath="assets/accueil/femme.jpg" />
+                    <CategorySelectArea label="Jeunes" imagePath="assets/accueil/jeunes.jpg" />
 
                 </div>
             </div>
@@ -41,7 +41,7 @@ export function Accueil(): React.JSX.Element {
                 <h3>Élégance et confience</h3>
                 <div className="img-container">
 
-                    <img src="assets/confience.jpg" alt="" />
+                    <img src="assets/accueil/confience.jpg" alt="" />
                 </div>
             </div>
 
@@ -50,7 +50,7 @@ export function Accueil(): React.JSX.Element {
             <div className="text-img-container">
                 <div className="img-container">
 
-                    <img src="assets/elegance.jpg" alt="" />
+                    <img src="assets/accueil/elegance.jpg" alt="" />
                 </div>
                 <h3>Bauté et sincérité</h3>
             </div>
@@ -58,58 +58,6 @@ export function Accueil(): React.JSX.Element {
             <h1 style={{margin: "1em"}}>
                  ÉLÉGANCE MODE, Élégance et Excellence
             </h1>
-
-            {/* modal trigger */}
-            <button
-                className="btn btn-primary"
-                data-bs-toggle="modal"
-                data-bs-target="#MyModal"
-            >
-                Modal
-            </button>
-
-            {/* modal */}
-            <div
-                className="modal"
-                id="MyModal"
-                tabIndex={-1}
-                aria-labelledby="modal-title"
-                aria-hidden="true"
-            >
-                <div className="modal-dialog">
-                    <div className="modal-content">
-
-                        <div className="modal-header">
-                            <h5 className="modal-title" id="modal-title">
-                                TEST
-                            </h5>
-
-                            <button
-                                type="button"
-                                className="btn-close"
-                                data-bs-dismiss="modal"
-                                aria-label="Close"
-                            />
-                        </div>
-
-                        <div className="modal-body">
-                            Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                        </div>
-
-                        <div className="modal-footer">
-                            <button
-                                type="button"
-                                className="btn btn-secondary"
-                                data-bs-dismiss="modal"
-                            >
-                                Close
-                            </button>
-                        </div>
-
-                    </div>
-                </div>
-            </div>
-
 
 
         </div>

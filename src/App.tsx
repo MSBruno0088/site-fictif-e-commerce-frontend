@@ -15,6 +15,7 @@ import {Catalogue} from "./pages/Catalogue"
 import {Page1} from "./pages/Page1"
 import {Page2} from "./pages/Page2"
 import { Tests } from './pages/Tests';
+import { FicheProduit } from './pages/FicheProduit';
 
 
 function App() {
@@ -27,6 +28,7 @@ function App() {
             <Route path="/" element={<Accueil/>} />
             <Route path="/tests" element={<Tests/>} /> 
             <Route path="/catalogue" element={<Catalogue/>} />
+            <Route path="/fiche" element={<FicheProduit/>} />
             <Route path="/page1" element={<Page1/>} />
             <Route path="/page2" element={<Page2/>} />
             <Route path="*" element={<NotFound/>} />

@@ -7,6 +7,7 @@
 import type { FC } from 'react';
 import './Navbar.css';
 import { Dropdown } from '../Dropdown';
+import { Link } from 'react-router-dom';
 
 interface NavbarProps {
  
@@ -23,9 +24,17 @@ const Navbar : FC<NavbarProps> = () =>{
       <div className="navbar-butons-container">
         
           <Dropdown name='Menu' id="nav-btn-menu" elements= {[
-            <div>Accueil</div>,
-            <div>Catégories</div>,
+            <Link to={"/"}>
+              <div>Accueil</div>
+              </Link>,
+            <Link to={"/catalogue"}>
+                <div>Catalogue</div>
+              </Link>,
+            <Link to={"/tests"}>
+              <div>Tests</div>
+            </Link>,
             <div>Mon Panier</div>
+            
           ]}/>
 
           <button className="btn btn-primary" onClick={()=>{}}>Profil</button>
