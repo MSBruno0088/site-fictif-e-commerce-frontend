@@ -1,6 +1,7 @@
 
 import { Dropdown } from "../components/Dropdown"
 import { ModalAbstration } from "../components/ModalAbstraction"
+import { ModalTrigger } from "../components/ModalTrigger"
 
 export function Tests() {
     return (
@@ -11,14 +12,14 @@ export function Tests() {
                 <span>b</span>,
                 <span>b</span>,
             ]}/>
-                {/* checkboxes exemple*/}
-          
-            <div className="btn-group-vertical" role="group" aria-label="Basic checkbox toggle button group">
-                <Dropdown name='checkboxes' elements={[
-                <div>
-                    <input type="checkbox" className="btn-check" id="btncheck1" autoComplete="off"/>
-                    <label className="btn btn-outline-primary" htmlFor="btncheck1">Checkbox 1</label>
-                </div>,
+                    {/* BUTTON checkboxes exemple*/}
+            
+                <div className="btn-group-vertical" role="group" aria-label="Basic checkbox toggle button group">
+                    <Dropdown autoclose="outside" name='checkboxes' elements={[
+                    <div>
+                        <input type="checkbox" className="btn-check" id="btncheck1" autoComplete="off"/>
+                        <label className="btn btn-outline-primary" htmlFor="btncheck1">Checkbox 1</label>
+                    </div>,
                 <div>
                     <input type="checkbox" className="btn-check" id="btncheck2" autoComplete="off"/>
                     <label className="btn btn-outline-primary" htmlFor="btncheck2">Checkbox 2</label>
@@ -56,13 +57,15 @@ export function Tests() {
             </div>
             </div>
 
-            
-            <ModalAbstration id="myModal" btnClass="btn btn-secondary"
-                trigger={<>Modal Abstraction</>}
+            <ModalTrigger id="myModal" 
+                className="btn btn-secondary"
+                body={<>Modal abstraction</>}
+            />
+            <ModalAbstration triggerId="myModal"
                 header={<>header</>}
                 body={<>body</>}
                 footer={<>
-                    <button type="button" className="btn btn-secondary"
+                    <button type="button"  className="btn btn-secondary"
                             data-bs-dismiss="modal">
                                 FECHAAAA
                     </button>   
@@ -71,6 +74,14 @@ export function Tests() {
 
             <div>
                 <p style={{textAlign: "center"}}>abc</p>
+            </div>
+            
+            {/* CHECKBOX */}
+            <div className="form-check">
+                <input className="form-check-input" type="checkbox" value="" id="checkDefault"/>
+                <label className="form-check-label" htmlFor="checkDefault">
+                    Default checkbox
+                </label>
             </div>
 
         </div>

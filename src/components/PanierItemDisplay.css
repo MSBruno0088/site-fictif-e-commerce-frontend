@@ -1,0 +1,23 @@
+
+
+
+.panier-items-container {
+    display: flex;
+    flex-direction:row;
+    align-items: center;
+
+    background-color: rgb(172, 172, 172);
+    
+    padding: 1em;
+    gap: 1em;
+
+    border-radius: 1em;
+
+
+}
+
+.panier-item-discription p {
+    margin: 0px;
+    padding: 0px;
+    /* scale: 1.2; */
+}

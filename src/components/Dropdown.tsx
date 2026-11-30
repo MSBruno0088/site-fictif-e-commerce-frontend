@@ -32,13 +32,13 @@ export function Dropdown(_props: DropdownProps) {
                 {_props.name}
             </button>
             
-            <ul className='dropdown-menu' aria-labelledby='dropdownMenuButton1'>
+            <ul className='dropdown-menu' aria-labelledby={_props.id + "-button"}>
                 
                 {
                     _props.elements && 
                     _props.elements?.map((_element, _index) => 
                             
-                    <li className='dropdown-item'>
+                    <li key={_props.name + "-"+ _index} className='dropdown-item'>
                         {_element}
                     </li> 
                     )

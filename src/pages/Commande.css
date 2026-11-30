@@ -1,0 +1,54 @@
+* p {
+    font-size: 1.2em;
+
+}
+.Commande {
+    padding: 2em;
+
+}
+.Commande p{
+    margin: 0.4em;
+}
+.commande-container {
+    display: flex;
+    justify-content: space-between;
+
+    align-items: start;
+}
+
+.button-container {
+    
+    display: flex;
+    flex-direction: row;
+
+    justify-content:flex-start;
+}
+
+.user-data {
+
+}
+.user-data p {
+
+}
+
+.resume {
+    background-color: rgb(170, 172, 174);
+    width: 50%;
+    padding: 1em;
+
+    border-radius: 2em;
+}
+
+.item-resume {
+    display: flex;
+    justify-content: space-between;
+    background-color: rgb(242, 249, 255);
+    border-radius: 1em;
+    margin: 1em;
+}
+
+.prix {
+    display: flex;
+    flex-direction: row;
+    justify-content: end;
+}

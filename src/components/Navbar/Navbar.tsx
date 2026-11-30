@@ -30,15 +30,25 @@ const Navbar : FC<NavbarProps> = () =>{
             <Link to={"/catalogue"}>
                 <div>Catalogue</div>
               </Link>,
+              
+            <Link to={"/commande"}>
+                <div>Commande</div>
+              </Link>,
+            <Link to={"/confirmation"}>
+                <div>Confirmation</div>
+              </Link>,
             <Link to={"/tests"}>
               <div>Tests</div>
             </Link>,
-            <div>Mon Panier</div>
             
           ]}/>
 
-          <button className="btn btn-primary" onClick={()=>{}}>Profil</button>
-          <button className="btn btn-primary" onClick={()=>{}}>Panier</button>
+          <Link to={"/login"}>
+            <button className="btn btn-primary" onClick={()=>{}}>Profil</button>
+          </Link>
+          <Link to="/panier">
+            <button className="btn btn-primary" onClick={()=>{}}>Panier</button>
+          </Link>
       </div>
       
     </header>

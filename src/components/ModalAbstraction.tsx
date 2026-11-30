@@ -3,45 +3,35 @@ import './ModalAbstraction.css'
 import type { CSSProperties } from 'react'
 
 interface ModalAbstrationProps {
-    id: string,
-    btnClass?: string,
-    btnStyle?: CSSProperties, // overrides the class
+    triggerId: string,
 
-    trigger?:React.ReactNode
     header?: React.ReactNode,
     body?: React.ReactNode,
     footer?: React.ReactNode,
 
-    size?: string,      // "small", undefined = "normal", "large"
+    size?: string,      // "small", undefined = "normal", "large" "extra-large"
 
 }
 export function ModalAbstration(_props :ModalAbstrationProps) {
     let modalSize = "";  // modal-lg || modal-sm 
-    let buttonClass = "";
 
     // modal size
     if (_props.size === "small")
         modalSize = "modal-sm";
     else if (_props.size === "large")
         modalSize = "modal-lg";
+    else if (_props.size == "extra-large")
+        modalSize = "modal-xl"
+    else if (_props.size == "extra-extra-large")
+        modalSize = "modal-xxl"
 
-    // button class
-    if (_props.btnClass === undefined)
-        buttonClass = "btn btn-primary";
-    else {
-        buttonClass = _props.btnClass;
-    }
+
     return (
         <span>
+            <div className="modal fade" id={_props.triggerId} tabIndex={-1} 
+                aria-labelledby={_props.triggerId + "Label"} aria-hidden="true">
 
-            <button type="button" style={_props.btnStyle} className={buttonClass} data-bs-toggle="modal" data-bs-target={"#" + _props.id}>
-            {_props.trigger}
-            </button>
-            
-            <div className="modal fade" id={_props.id} tabIndex={-1} 
-                aria-labelledby={_props.id + "Label"} aria-hidden="true">
-
-            <div className={"modal-dialog " + modalSize}>
+            <div className={"modal-dialog " + modalSize+ " modal-dialog-scrollable"}>
                 <div className="modal-content">
                 <div className="modal-header">
                     {_props.header}

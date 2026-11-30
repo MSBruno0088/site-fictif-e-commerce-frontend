@@ -1,26 +1,35 @@
-import React from "react"
+import React, { useEffect, useState } from "react"
 
 import "./Catalogue.css"
 
 
 import { Dropdown } from "../components/Dropdown"
-import { CatalogItemDisplay } from "../components/CatalogItemDisplay"
-import { Link } from "react-router-dom";
 import { ModalAbstration } from "../components/ModalAbstraction";
-import { FicheProduit } from "./FicheProduit";
+import { CatalogItemDisplay } from "../components/CatalogItemDisplay";
+import { ProductSheet } from "./ProductSheet";
+import { ModalTrigger } from "../components/ModalTrigger";
+// import { CatalogItemDisplay } from "../components/CatalogItemDisplay"
+// import { Link } from "react-router-dom";
+// import { ModalAbstration } from "../components/ModalAbstraction";
+// import { FicheProduit } from "./FicheProduit";
+// import { Button } from "bootstrap";
 
 // pour lier le catalogue en filtrant des articles
 // https://reactrouter.com/api/components/Link
 
 
-interface CatalogueProps {
+// interface CatalogueProps {
 
-}
+// }
 
 export function Catalogue(): React.JSX.Element {
+
+    let [productId, setProductId] = useState<number>(0);
     // avoir accès à tous les produits de la boutique
 
-    const a: Array<number> = Array<number>(1,2,3,4,5);
+    // exemple
+    const produits: Array<number> = Array<number>(1,2,3,4,5);
+
     
     return (
         <div style={{padding: "1em"}}>
@@ -35,20 +44,24 @@ export function Catalogue(): React.JSX.Element {
 
             <div className="items-display">
                 {// js
-                    a.map(() => 
+                    produits.map((_num,index) => 
                         <div>
 
                             {/* <CatalogItemDisplay imageSrc="assets/catalogue/pantalon.jpg"/> */}
-                    
-                            <ModalAbstration id="item-display-modal" btnClass="modal-fiche-trigger" size="large"
-                                trigger={
-                                    <CatalogItemDisplay imageSrc="assets/catalogue/pantalon.jpg"/>
-                                }
-                                header={<></>}
-                                body={<FicheProduit/>}
+                            
+                            {/* RAPPELE ne pas créer un autre modal réutilise le modal actif pour inspecter d'autres produits */}
+                            <ModalTrigger id="modal-trigger" className="modal-trigger"
+                                OnClick={()=>{setProductId(index)}}
+                                body={
+                                    <CatalogItemDisplay name={"id-"+index} imageSrc="assets/catalogue/pantalon.jpg"
+                                />}
                             />
-
-
+                            <ModalAbstration triggerId="modal-trigger"  size="extra-large"
+                                header={<></>}
+                                body={<ProductSheet productId={productId}/>}
+                                // footer={<button data-bs-dismiss="modal"></button>}
+                            />
+                            
                         </div>
                     )
                 }

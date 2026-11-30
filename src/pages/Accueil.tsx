@@ -15,8 +15,9 @@ export function Accueil(): React.JSX.Element {
                 <img id="bienvenue-image" src="assets/accueil/royalanwar-man.jpg" className="rounded" alt="" />
             </div>
             
+            {/* A REFAIRE */}
             {/* catalog-shortcuts */}
-            <div className="catalog-shortcuts">
+            {/* <div className="catalog-shortcuts">C àvy
                 <h3>Où la mode gagne vie!</h3>
                 <div style={{display: "flex", justifyContent: "center"}}>
                     <CategorySelectArea label="Enfants" imagePath="assets/accueil/enfants.jpg" />
@@ -25,7 +26,7 @@ export function Accueil(): React.JSX.Element {
                     <CategorySelectArea label="Jeunes" imagePath="assets/accueil/jeunes.jpg" />
 
                 </div>
-            </div>
+            </div> */}
 
             {/* catalog option */}
             <div className="catalog-option-container">
@@ -58,7 +59,6 @@ export function Accueil(): React.JSX.Element {
             <h1 style={{margin: "1em"}}>
                  ÉLÉGANCE MODE, Élégance et Excellence
             </h1>
-
 
         </div>
     )

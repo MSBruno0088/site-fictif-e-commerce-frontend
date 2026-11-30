@@ -15,7 +15,10 @@ import {Catalogue} from "./pages/Catalogue"
 import {Page1} from "./pages/Page1"
 import {Page2} from "./pages/Page2"
 import { Tests } from './pages/Tests';
-import { FicheProduit } from './pages/FicheProduit';
+import { Panier } from './pages/Panier';
+import { Commande } from './pages/Commande';
+import { Confirmation } from './pages/Confirmation';
+import { Login } from './pages/Login';
 
 
 function App() {
@@ -28,7 +31,16 @@ function App() {
             <Route path="/" element={<Accueil/>} />
             <Route path="/tests" element={<Tests/>} /> 
             <Route path="/catalogue" element={<Catalogue/>} />
-            <Route path="/fiche" element={<FicheProduit/>} />
+            <Route path='/panier' element={<Panier/>}/>
+            <Route path="/commande" element={<Commande/>}/>
+            <Route path="/confirmation" element={<Confirmation/>}/>
+            <Route path="/login" element={<Login/>}/>
+            {/* <Route path="/registrer" element={<Register/>}/>
+            <Route path="/code" element={<VerificationCode/>}/>
+            <Route path="/mdp-oublie" element={<PasswordChange/>}/> */}
+            
+            
+            
             <Route path="/page1" element={<Page1/>} />
             <Route path="/page2" element={<Page2/>} />
             <Route path="*" element={<NotFound/>} />

@@ -1,0 +1,23 @@
+
+
+.Panier {
+    padding: 2em;
+}
+.panier-items-control {
+    display: flex;
+    gap: 1em;
+
+    font-size: 1.4em;
+    padding: 2em;
+
+    align-content: end;
+    justify-content: end;
+}
+
+.delete-option{
+    margin-right: auto;
+}
+
+#commande-button {
+    padding: 1em;
+}

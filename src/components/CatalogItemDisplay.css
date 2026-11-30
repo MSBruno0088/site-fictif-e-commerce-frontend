@@ -9,7 +9,8 @@
     /* https://www.w3schools.com/cssref/css3_pr_flex-shrink.php */
     flex-shrink: 0;
 
-    background-color: rgb(227, 227, 227);
+    /* background-color: rgb(227, 227, 227); */
+    
 }
 .catalog-item-display p {
     padding-left: 1em;
