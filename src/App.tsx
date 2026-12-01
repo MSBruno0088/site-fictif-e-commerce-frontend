@@ -19,6 +19,9 @@ import { Panier } from './pages/Panier';
 import { Commande } from './pages/Commande';
 import { Confirmation } from './pages/Confirmation';
 import { Login } from './pages/Login';
+import { Register } from './pages/Register';
+import { Verification } from './pages/VerificationCode';
+import { PasswordChange } from './pages/PasswordChange';
 
 
 function App() {
@@ -35,9 +38,9 @@ function App() {
             <Route path="/commande" element={<Commande/>}/>
             <Route path="/confirmation" element={<Confirmation/>}/>
             <Route path="/login" element={<Login/>}/>
-            {/* <Route path="/registrer" element={<Register/>}/>
-            <Route path="/code" element={<VerificationCode/>}/>
-            <Route path="/mdp-oublie" element={<PasswordChange/>}/> */}
+            <Route path="/register" element={<Register/>}/>
+            <Route path="/verification-code" element={<Verification/>}/>
+            <Route path="/password-change" element={<PasswordChange/>}/>
             
             
             

@@ -26,17 +26,35 @@ const Navbar : FC<NavbarProps> = () =>{
           <Dropdown name='Menu' id="nav-btn-menu" elements= {[
             <Link to={"/"}>
               <div>Accueil</div>
-              </Link>,
+            </Link>,
             <Link to={"/catalogue"}>
                 <div>Catalogue</div>
-              </Link>,
+            </Link>,
               
             <Link to={"/commande"}>
                 <div>Commande</div>
-              </Link>,
+            </Link>,
+
             <Link to={"/confirmation"}>
                 <div>Confirmation</div>
-              </Link>,
+            </Link>,
+              
+            <Link to={"/login"}>
+                <div>Login</div>
+            </Link>,
+              
+            <Link to={"/register"}>
+                <div>Registrer</div>
+            </Link>,
+            
+            <Link to={"/verification-code"}>
+                <div>Code de verification</div>
+            </Link>,
+            
+            <Link to={"/password-change"}>
+                <div>Changer mot de passe</div>
+            </Link>,
+            
             <Link to={"/tests"}>
               <div>Tests</div>
             </Link>,
