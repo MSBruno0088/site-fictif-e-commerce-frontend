@@ -15,7 +15,7 @@ import {Catalogue} from "./pages/Catalogue"
 import {Page1} from "./pages/Page1"
 import {Page2} from "./pages/Page2"
 import { Tests } from './pages/Tests';
-import { Panier } from './pages/Panier';
+import { Cart } from './pages/Cart';
 import { Commande } from './pages/Commande';
 import { Confirmation } from './pages/Confirmation';
 import { Login } from './pages/Login';
@@ -33,8 +33,10 @@ function App() {
           <Routes>
             <Route path="/" element={<Accueil/>} />
             <Route path="/tests" element={<Tests/>} /> 
+
             <Route path="/catalogue" element={<Catalogue/>} />
-            <Route path='/panier' element={<Panier/>}/>
+            
+            <Route path='/panier' element={<Cart/>}/>
             <Route path="/commande" element={<Commande/>}/>
             <Route path="/confirmation" element={<Confirmation/>}/>
             <Route path="/login" element={<Login/>}/>

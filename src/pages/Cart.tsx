@@ -1,9 +1,9 @@
-import './Panier.css'
+import './Cart.css'
 
-import { PanierItemDisplay } from '../components/PanierItemDisplay'
+import { PanierItemDisplay } from '../components/CartItemDisplay'
 import { Link } from 'react-router-dom';
 
-export function Panier() {
+export function Cart() {
 
     // exemple
     const produits: Array<number> = Array<number>(1,2,3,4,5);

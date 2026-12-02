@@ -1,5 +1,5 @@
 import { ImageContainer } from "./ImageContainer"
-import "./PanierItemDisplay.css"
+import "./CartItemDisplay.css"
 
 interface PanierItemDisplay {
     id: string,

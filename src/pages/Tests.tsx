@@ -12,23 +12,24 @@ export function Tests() {
                 <span>b</span>,
                 <span>b</span>,
             ]}/>
-                    {/* BUTTON checkboxes exemple*/}
-            
-                <div className="btn-group-vertical" role="group" aria-label="Basic checkbox toggle button group">
-                    <Dropdown autoclose="outside" name='checkboxes' elements={[
+
+
+            {/* BUTTON checkboxes exemple*/}
+            <div className="btn-group-vertical" role="group" aria-label="Basic checkbox toggle button group">
+                <Dropdown autoclose="outside" name='checkboxes' elements={[
                     <div>
                         <input type="checkbox" className="btn-check" id="btncheck1" autoComplete="off"/>
                         <label className="btn btn-outline-primary" htmlFor="btncheck1">Checkbox 1</label>
                     </div>,
-                <div>
-                    <input type="checkbox" className="btn-check" id="btncheck2" autoComplete="off"/>
-                    <label className="btn btn-outline-primary" htmlFor="btncheck2">Checkbox 2</label>
-                </div>,
-                
-                <div>
-                    <input type="checkbox" className="btn-check" id="btncheck3" autoComplete="off"/>
-                    <label className="btn btn-outline-primary" htmlFor="btncheck3">Checkbox 3</label>
-                </div>
+                    <div>
+                        <input type="checkbox" className="btn-check" id="btncheck2" autoComplete="off"/>
+                        <label className="btn btn-outline-primary" htmlFor="btncheck2">Checkbox 2</label>
+                    </div>,
+                    
+                    <div>
+                        <input type="checkbox" className="btn-check" id="btncheck3" autoComplete="off"/>
+                        <label className="btn btn-outline-primary" htmlFor="btncheck3">Checkbox 3</label>
+                    </div>
                 ]}/>
             </div>
 
