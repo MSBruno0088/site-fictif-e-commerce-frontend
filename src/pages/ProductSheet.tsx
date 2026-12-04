@@ -2,7 +2,7 @@
 import './ProductSheet.css'
 import { ImageContainer } from '../components/ImageContainer'
 import { CatalogItemDisplay } from '../components/CatalogItemDisplay';
-import { Link, ScrollRestoration, useParams } from 'react-router-dom';
+import { Link,  useParams } from 'react-router-dom';
 
 // interface ProductSheetProps {
 

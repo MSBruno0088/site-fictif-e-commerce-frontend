@@ -5,7 +5,6 @@ Note: je pas fini de planifier tout ça
 ## TODO
 ### - Créer le système de comptes
 le système de produts depent de ça
-### - continuer à construire et planifier le backend simulé
 ### - créer des tests pour valider le backend simulé
 
 
@@ -58,11 +57,18 @@ c'est un système disponible à tous les type d'utilisateurs, les permet d'avoir
 le backend sera simulé, et tout le code sera dans le dosier `backend`
 voici une rapide explicaition des dosiers
 
+#### - controller
+la partie qui reçoit la demande de l'utilisateur, et redirectione la demande au bon systeme
+
+#### - system/service
+c'est la partie qui contient la logique operationelle de l'application, le "business logic"
+
+#### - repository
+c'est la partie que va stocker les diférents type/entités dans notre programe
+
+Note: normalement repository sert a accéder a la base de données mais pour simplifier je vais l'utiliser diréctement comme la base de données
+
 #### - entities
-ce doisier contient les "type" ou les "modéle" de données de cette application, represente chaque "entité" de ce programe (model)
+ce doisier contient les "type" ou les "modéle" de données de cette application, represente chaque "entité" de ce programe 
 
-#### - repositories
-c'est ou on va stocker chaque tipe de donné (model)
 
-#### - presenters
-logique de présentation, le filtrage de produits

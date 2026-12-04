@@ -3,8 +3,13 @@ import { Dropdown } from "../components/Dropdown"
 import { ModalAbstration } from "../components/ModalAbstraction"
 import { ModalTrigger } from "../components/ModalTrigger"
 import { ImageContainer } from "../components/ImageContainer"
+import { usersController } from "../backend/controllers/UsersController"
 
 export function Tests() {
+
+    const users = usersController.getAll();
+    console.log(users);
+    
     return (
         <div style={{padding: "2em"}}>
 
@@ -88,6 +93,22 @@ export function Tests() {
 
             {/* IMAGE CONTAINER  */}
             <ImageContainer alt="obc"    maxWidth="20em"  src="assets/catalogue/pantalon.jpg"/>
+
+            {/* Users */}
+
+            <div>comptes:</div>
+            
+            {
+                users.map((user)=>
+                    <div>
+                        <span>id: {user.id} | </span>
+                        <span>name: {user.name} | </span>
+                        <span>email: {user.email} | </span>
+                        <span>password: {user.password} | </span>
+                        <span>type: {user.type} | </span>
+                    </div>
+                )
+            }
         </div>
     )
 }

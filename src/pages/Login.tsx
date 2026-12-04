@@ -1,7 +1,16 @@
 import { useState } from "react"
 import "./Login.css"
+import { Link, useNavigate } from "react-router-dom"
 
-export function Login() {
+interface LoginProps {
+    currentUserId: number,
+    setCurrentUserId: (id:number)=>void,
+}
+
+export function Login(_props:LoginProps) {
+    // https://www.geeksforgeeks.org/reactjs/reactjs-usenavigate-hook/
+    const navigate = useNavigate();
+
     const [passwordInputType, setPasswordInputType] = useState<string>("password")
 
     const togglePasswordInputType = ()=>{
@@ -11,6 +20,7 @@ export function Login() {
             setPasswordInputType("password")
     }
 
+    _props.setCurrentUserId(5);
 
 
     return (
@@ -30,9 +40,21 @@ export function Login() {
                 
                 <div className="login-butons">
                     
-                    <button className="btn btn-outline-primary">je n'ai pas un compte</button>
-                    <button className="btn btn-outline-dark">Mot de passe oublié</button>
-                    <button className="btn btn-primary ">Me connecter</button>
+                    <Link to={"register"}>
+                        <button className="btn btn-outline-primary">je n'ai pas un compte</button>
+                    </Link>
+                    <Link to={"/verification-code"}>
+                        <button className="btn btn-outline-dark">Mot de passe oublié</button>
+                    </Link>
+
+                    <button className="btn btn-primary " onClick={()=>{
+                        // send email and password to userController.login(), note: not implemented yet
+                        // if the resulting user id is not 0 
+                        //      navigate to accueil
+                        // else
+                        //      idk
+                        navigate("/")
+                    }}>Me connecter</button>
                 </div>
             </div>
         </div>

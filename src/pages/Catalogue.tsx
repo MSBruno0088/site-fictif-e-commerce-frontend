@@ -14,9 +14,6 @@ import { FilterOption, FiltersDisplay, FilterState } from "../components/Filters
 // https://reactrouter.com/api/components/Link
 
 
-// interface CatalogueProps {
-
-// }
 
 /*
 Hauts : T-shirt, chemise, polo, pull, débardeur, body, bustier, crop top. ⁠
@@ -26,11 +23,14 @@ Sur-vêtements : Manteau, doudoune, blouson, veste, trench, parka, cape. ⁠
 Accessoires et autres : Chaussures, chapeaux, écharpes, sous-vêtements. ⁠
 */
 
+interface CatalogueProps {
+    currentUserId: number,
+}
 
 // for reference
 // useState = https://www.geeksforgeeks.org/reactjs/reactjs-usestate-hook/
 // useEffect = https://www.w3schools.com/react/react_useeffect.asp
-export function Catalogue(): React.JSX.Element {
+export function Catalogue(_props: CatalogueProps): React.JSX.Element {
 
     // exemple
     const produits: Array<number> = Array<number>(1,2,3,4,5);

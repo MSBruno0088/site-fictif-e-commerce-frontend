@@ -5,15 +5,15 @@ import './App.css'
 import 'bootstrap/dist/css/bootstrap.min.css'
 import 'bootstrap/dist/js/bootstrap.bundle.min.js';
 
-import Footer from "./components/Footer/Footer"
-import Navbar from "./components/Navbar/Navbar"
+import { Footer } from "./components/Footer"
+import { Navbar } from "./components/Navbar"
 import { Routes, Route } from "react-router-dom"
 
 import { NotFound } from "./pages/NotFountPage"
-import {Accueil} from "./pages/Accueil"
-import {Catalogue} from "./pages/Catalogue"
-import {Page1} from "./pages/Page1"
-import {Page2} from "./pages/Page2"
+import { Accueil } from "./pages/Accueil"
+import { Catalogue } from "./pages/Catalogue"
+import { Page1 } from "./pages/Page1"
+import { Page2 } from "./pages/Page2"
 import { Tests } from './pages/Tests';
 import { Cart } from './pages/Cart';
 import { Commande } from './pages/Commande';
@@ -26,12 +26,18 @@ import { ProductSheet } from './pages/ProductSheet';
 
 
 // RESET SCROLL "https://www.saurabhmisra.dev/react-router-reset-scroll-page-transition/"
-import { useLayoutEffect } from "react";
+import { useLayoutEffect, useState } from "react";
 import { Outlet, useLocation } from "react-router-dom"; 
 
 
 
 function App() {
+  const [currentUserId, setCurrentUserId] = useState<number>(0);
+
+  const handleSetCurrentUserId = (id: number)=> {
+    setCurrentUserId(id);
+  }
+
   const location = useLocation();
 
   useLayoutEffect(() => {
@@ -43,19 +49,19 @@ function App() {
 
         <Outlet />
 
-        <Navbar/>
+        <Navbar currentUserId={currentUserId}/>
             
           <Routes>
             <Route path="/" element={<Accueil/>} />
             <Route path="/tests" element={<Tests/>} /> 
 
-            <Route path="/catalogue" element={<Catalogue/>} />
+            <Route path="/catalogue" element={<Catalogue currentUserId={currentUserId}/>} />
             
             <Route path="/product-sheet/:productId" element={<ProductSheet/>}/>
-            <Route path='/panier' element={<Cart/>}/>
+            <Route path='/panier' element={<Cart currentUserId={currentUserId}/>}/>
             <Route path="/commande" element={<Commande/>}/>
             <Route path="/confirmation" element={<Confirmation/>}/>
-            <Route path="/login" element={<Login/>}/>
+            <Route path="/login" element={<Login currentUserId={currentUserId} setCurrentUserId={handleSetCurrentUserId}/>}/>
             <Route path="/register" element={<Register/>}/>
             <Route path="/verification-code" element={<Verification/>}/>
             <Route path="/password-change" element={<PasswordChange/>}/>

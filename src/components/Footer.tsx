@@ -1,9 +1,4 @@
-/*
-  Author : Mudey Formation
-  Website : https://mudey.fr/
-  App Name : E-commerce with React.Js
-  Created At : 23/11/2026 11:46:43
-*/
+
 // import React, { FC, useEffect,Fragment, useState } from 'react';
 // import Loading from '../Loading/Loading';
 import type { FC } from 'react';
@@ -15,7 +10,7 @@ interface FooterProps {
 }
 
 
-const Footer : FC<FooterProps> = () =>{
+export function Footer(){
 
   return (
     <footer className="footer">
@@ -35,6 +30,4 @@ const Footer : FC<FooterProps> = () =>{
     </footer>
   );
 }
-
-export default Footer;
 

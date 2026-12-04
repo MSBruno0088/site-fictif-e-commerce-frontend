@@ -3,7 +3,11 @@ import './Cart.css'
 import { PanierItemDisplay } from '../components/CartItemDisplay'
 import { Link } from 'react-router-dom';
 
-export function Cart() {
+interface CartProps {
+    currentUserId: number,
+}
+
+export function Cart( { currentUserId } :CartProps) {
 
     // exemple
     const produits: Array<number> = Array<number>(1,2,3,4,5);

@@ -36,18 +36,18 @@ export function FiltersDisplay(
     filtersNames: string[],
     idPrefix: string,
     // TODO
-    onFilterToggle?: (filter: FilterState) =>void,
-    onAllFiltersToggle?: (chacked: boolean) =>void,
+    onFilterToggle?: (filter?: FilterState, id?: number) =>void,
+    onAllFiltersToggle?: (chacked: boolean | undefined) =>void,
 
 ): React.ReactNode[] {
 
     const [filters, setFilters] = useState<FilterState[]>([]);
-    const [allFiltersOption, setAllFiltersOption] = useState<boolean>(false);
+    const [allFiltersOption, setAllFiltersOption] = useState<boolean>(true);
 
     // IMPORTANT
     useEffect(()=>{
         const filters = filtersNames.map((name)=>{
-            return new FilterState(name, false);
+            return new FilterState(name, true);
         })
         setFilters(filters);
     }, [])
@@ -62,13 +62,18 @@ export function FiltersDisplay(
             }
             return filters;
         })
-        console.log("filter "+filters.at(index)?.name+" toggled! checked: "+filters.at(index)?.checked);
+        
+        const filter: FilterState | undefined = filters.at(index);
+        console.log("filter "+filter?.name+" toggled! checked: "+filter?.checked);
+        
+        onFilterToggle ? onFilterToggle(filter, index) : null;
+
         // on filter toggle
         setFilters(updated);
         
     }
     const handleAllFiltersOptionToggle = () => {
-        
+
         if (allFiltersOption === true)
         {
             setAllFiltersOption(false);
@@ -79,8 +84,11 @@ export function FiltersDisplay(
             });
             
             setFilters(updated);
+            
+            console.log("all filters: "+ false);
+            onAllFiltersToggle ? onAllFiltersToggle(false) : null;
         }
-        else 
+        else if (allFiltersOption === false)
         {
             setAllFiltersOption(true);
             // check all categories
@@ -90,9 +98,10 @@ export function FiltersDisplay(
             });
             
             setFilters(updated);
+            console.log("all filters: "+ true);
+            
+            onAllFiltersToggle ? onAllFiltersToggle(true) : null;
         }
-        console.log("all filters: "+allFiltersOption);
-
     
     }
 

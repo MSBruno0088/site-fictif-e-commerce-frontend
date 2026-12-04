@@ -1,21 +1,24 @@
-/*
-  Author : Mudey Formation
-  Website : https://mudey.fr/
-  App Name : E-commerce with React.Js
-  Created At : 23/11/2026 10:33:40
-*/
-import type { FC } from 'react';
+
 import './Navbar.css';
-import { Dropdown } from '../Dropdown';
+import { Dropdown } from './Dropdown';
 import { Link } from 'react-router-dom';
+import { usersController } from '../backend/controllers/UsersController';
 
 interface NavbarProps {
- 
+  currentUserId: number,
 }
 
 
-const Navbar : FC<NavbarProps> = () =>{
+export function Navbar({currentUserId }: NavbarProps) {
+  
+  const currentUser = usersController.getUserById(currentUserId);
+  
+  let isValidUser = false;
+  if (currentUser.id !== 0) {
+    isValidUser = true;
+  }
 
+  let userName = currentUser.name;
 
   return (
     <header className='shadow-lg' id="navbar">
@@ -61,6 +64,10 @@ const Navbar : FC<NavbarProps> = () =>{
             
           ]}/>
 
+          <span>
+
+          {isValidUser && userName}
+          </span>
           <Link to={"/login"}>
             <button className="btn btn-primary" onClick={()=>{}}>Profil</button>
           </Link>
@@ -72,5 +79,3 @@ const Navbar : FC<NavbarProps> = () =>{
     </header>
   );
 }
-
-export default Navbar;
