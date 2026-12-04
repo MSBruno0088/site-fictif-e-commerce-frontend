@@ -1,12 +1,15 @@
 
 
+.ProductSheet {
+    padding: 2em;
+}
+
 .fiche {
     display: flex;
     flex-direction: row;
     /* background-color: blue; */
-    flex-wrap: nowrap;
+    /* flex-wrap: nowrap; */
     gap: 1em;
-    /* justify-content: end; */
 }
 .fiche-infos {
     width: 100%;

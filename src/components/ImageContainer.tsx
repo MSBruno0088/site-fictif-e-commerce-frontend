@@ -3,6 +3,7 @@ import "./ImageContainer.css"
 
 interface ImageContainerProps {
     src?: string,
+    alt?: string,
     maxWidth?:string,
     maxHeight?: string
 }
@@ -10,11 +11,11 @@ interface ImageContainerProps {
 export function ImageContainer(_props: ImageContainerProps ) {
         
     return (
-    <span className="image-container" style={{maxWidth: _props.maxWidth, maxHeight: _props.maxHeight}}>
+    <div className="image-container" style={{maxWidth: _props.maxWidth, maxHeight: _props.maxHeight}}>
         {_props.src !== undefined ? 
-            <img className="image" src={_props.src} alt="" /> : 
+            <img className="image" src={_props.src} alt={_props.alt} /> : 
             <div className="no-image">no image provided</div>
         }
-    </span>
+    </div>
     )
 }

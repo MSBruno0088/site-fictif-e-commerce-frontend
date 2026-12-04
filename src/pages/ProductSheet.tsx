@@ -2,14 +2,18 @@
 import './ProductSheet.css'
 import { ImageContainer } from '../components/ImageContainer'
 import { CatalogItemDisplay } from '../components/CatalogItemDisplay';
+import { Link, ScrollRestoration, useParams } from 'react-router-dom';
 
-interface ProductSheetProps {
-    productId: number,
-}
+// interface ProductSheetProps {
 
-export function ProductSheet(_props: ProductSheetProps) {
+// }
+
+// https://fireship.dev/react-router-url-parameters
+
+export function ProductSheet() {
 
     // avoir acces aux produits necessaire
+    const { productId } = useParams();
     
     // examples
     let categories = ["Homme", "Femmme", "Jeunes", "Enfants"];
@@ -20,21 +24,24 @@ export function ProductSheet(_props: ProductSheetProps) {
     const produits: Array<number> = Array<number>(1,2,3);
 
     return (
-        <span>
-            <div className='fiche'>
+        <div className='ProductSheet'>
+            
 
-                <ImageContainer maxHeight="20em" maxWidth='20em' src='assets/catalogue/pantalon.jpg'/>
+            <div className='fiche'>
+            <ImageContainer alt='abcd' maxHeight="20em" maxWidth='20em' src="/assets/catalogue/pantalon.jpg"/>
+            
             
                 <span className='fiche-infos'>
-                    <p>Nom: {"id-"+_props.productId} </p>
+                    <p>Nom: {"id-"+productId} </p>
                     <p>Fourniseur: {} </p>
                     <p>Categories: {categories.map((e)=>e+", ")}</p>
                     <p>Couleurs: {couleurs.map((c)=>c+" ,")} </p>
                     <p>Tailles:   </p>
                     <p> {
-                            tailes.map((taile)=> <span style={{margin: "0.4em"}}>
+                            tailes.map((taile)=> 
+                            <span style={{margin: "0.4em"}}>
                                 
-                                <input type="checkbox" onClick={()=>{/* toggle alguma coisa ai */}} className="btn-check" id={taile} autoComplete="off"/>
+                                <input type="checkbox" onClick={()=>{}} className="btn-check" id={taile} autoComplete="off"/>
                                 <label className="btn btn-outline-primary" htmlFor={taile}>{taile}</label>
 
                             </span>)
@@ -58,15 +65,19 @@ export function ProductSheet(_props: ProductSheetProps) {
 
                 {
                     produits.map((_num, index) =>
-                          <span data-bs-dismiss="modal">
                         
-                            <CatalogItemDisplay imageSrc="assets/catalogue/pantalon.jpg"/>
+                        <Link to={"/product-sheet/"+index} style={
+                            {textDecoration: "none",color: "black",}
+                            }>
                             
-                        </span>
+                            <CatalogItemDisplay name={"id-"+index} imageSrc="/assets/catalogue/pantalon.jpg"/>
+                            
+                        </Link>
                     )
                 }
             </span>
+                
 
-        </span>
+        </div>
     ) 
 }

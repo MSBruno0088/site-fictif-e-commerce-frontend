@@ -4,16 +4,11 @@ import "./Catalogue.css"
 
 
 import { Dropdown } from "../components/Dropdown"
-import { ModalAbstration } from "../components/ModalAbstraction";
 import { CatalogItemDisplay } from "../components/CatalogItemDisplay";
-import { ProductSheet } from "./ProductSheet";
-import { ModalTrigger } from "../components/ModalTrigger";
-import { userPresenter } from "../backend/prensenters/UsersPresenter";
-// import { CatalogItemDisplay } from "../components/CatalogItemDisplay"
-// import { Link } from "react-router-dom";
-// import { ModalAbstration } from "../components/ModalAbstraction";
-// import { FicheProduit } from "./FicheProduit";
-// import { Button } from "bootstrap";
+import { Link } from "react-router-dom";
+import { FilterOption, FiltersDisplay, FilterState } from "../components/Filters";
+
+
 
 // pour lier le catalogue en filtrant des articles
 // https://reactrouter.com/api/components/Link
@@ -31,35 +26,26 @@ Sur-vêtements : Manteau, doudoune, blouson, veste, trench, parka, cape. ⁠
 Accessoires et autres : Chaussures, chapeaux, écharpes, sous-vêtements. ⁠
 */
 
-function FilterOption(name: string, filterType: string, onClick?:React.MouseEventHandler<HTMLInputElement>) {
-    return (
-        <div style={{marginTop: "1em"}}>
-            <input type="checkbox" className="btn-check" onClick={onClick} id={filterType+"-"+name} autoComplete="off"/>
-            <label className="btn btn-outline-primary" htmlFor={filterType+"-"+name}>{name}</label>
-        </div>
-    )
-}
 
+// for reference
+// useState = https://www.geeksforgeeks.org/reactjs/reactjs-usestate-hook/
+// useEffect = https://www.w3schools.com/react/react_useeffect.asp
 export function Catalogue(): React.JSX.Element {
-
-    let [productId, setProductId] = useState<number>(0);
-    // avoir accès à tous les produits de la boutique
 
     // exemple
     const produits: Array<number> = Array<number>(1,2,3,4,5);
-        
+    
+    const categories: string[] = ["Homme", "Femme", "Enfants", "Jeunes"]; 
+    const types = ["Haut", "Bas", "Ensemble", "Sur-vetements", "Accessoire et autres"];
 
     return (
         <div style={{padding: "1em"}}>
             <div className="filters-container">
                 <Dropdown btnClass="btn btn-secondary" name="Catégorie" autoclose="outside"
-                    elements={[
-                        FilterOption("Tout", "category"),
-                        FilterOption("Hommes", "category"),
-                        FilterOption("Femmes", "category"),
-                        FilterOption("Enfants", "category"),
-                        FilterOption("Jeunes", "category"),
-                    ]}/>
+                    elements={
+                        [...FiltersDisplay(categories, "category")]
+                    }
+                    />
                     
                 <Dropdown btnClass="btn btn-secondary" name="Prix" autoclose="outside"
                     elements={[
@@ -74,43 +60,49 @@ export function Catalogue(): React.JSX.Element {
                     ]}
                 />
                 <Dropdown btnClass="btn btn-secondary" name="Type" autoclose="outside"
-                    elements={[
+                    elements={
+                        // [
                         
-                        FilterOption("Tout", "type"),
-                        FilterOption("Haut", "type"),
-                        FilterOption("Bas", "type"),
-                        FilterOption("Ensemble", "type"),
-                        FilterOption("Sur-vetements", "type"),
-                        FilterOption("Accessoire et autres", "type"),
-                        FilterOption("Pieds", "type"),
-                    ]}
+                        //     <FilterOption name="Tout" idPrefix="type"/>,
+                        //     <FilterOption name="Haut" idPrefix="type"/>,
+                        //     <FilterOption name="Bas" idPrefix="type"/>,
+                        //     <FilterOption name="Ensemble" idPrefix="type"/>,
+                        //     <FilterOption name="Sur-vetements" idPrefix="type"/>,
+                        //     <FilterOption name="Accessoire et autres" idPrefix="type"/>,
+                        //     <FilterOption name="Pieds" idPrefix="type"/>,
+                        // ]
+                        
+
+                        [...FiltersDisplay(types,"type")]
+                        
+                    }
                 />
                 <Dropdown btnClass="btn btn-secondary" name="Couleur" autoclose="outside"
                     elements={[
                         
-                        FilterOption("Tout", "Couleur"),
-                        FilterOption("Rouge", "Couleur"),
-                        FilterOption("Vert", "Couleur"),
-                        FilterOption("Bleu", "Couleur"),
-                        FilterOption("Rose", "Couleur"),
-                        FilterOption("Jaune", "Couleur"),
-                        FilterOption("Cyan", "Couleur"),
-                        FilterOption("Violet", "Couleur"),
-                        FilterOption("Orange", "Couleur"),
-                        FilterOption("Marron", "Couleur"),
-                        FilterOption("Blanc", "Couleur"),
-                        FilterOption("Noir", "Couleur"),
+                        // FilterOption("Tout", "Couleur"),
+                        // FilterOption("Rouge", "Couleur"),
+                        // FilterOption("Vert", "Couleur"),
+                        // FilterOption("Bleu", "Couleur"),
+                        // FilterOption("Rose", "Couleur"),
+                        // FilterOption("Jaune", "Couleur"),
+                        // FilterOption("Cyan", "Couleur"),
+                        // FilterOption("Violet", "Couleur"),
+                        // FilterOption("Orange", "Couleur"),
+                        // FilterOption("Marron", "Couleur"),
+                        // FilterOption("Blanc", "Couleur"),
+                        // FilterOption("Noir", "Couleur"),
                     ]}
                 />
                 
                 <Dropdown btnClass="btn btn-secondary" name="Taile" autoclose="outside"
                     elements={[
-                        FilterOption("Tous", "Taile"),
-                        FilterOption("XP", "Taile"),
-                        FilterOption("P", "Taile"),
-                        FilterOption("M", "Taile"),
-                        FilterOption("G", "Taile"),
-                        FilterOption("XG", "Taile"),
+                        // FilterOption("Tous", "Taile"),
+                        // FilterOption("XP", "Taile"),
+                        // FilterOption("P", "Taile"),
+                        // FilterOption("M", "Taile"),
+                        // FilterOption("G", "Taile"),
+                        // FilterOption("XG", "Taile"),
                     ]}
                 />
 
@@ -120,23 +112,13 @@ export function Catalogue(): React.JSX.Element {
             <div className="items-display">
                 {// js
                     produits.map((_num,index) => 
-                        <div>
+                        <div className="item-page-chager">
 
-                            {/* <CatalogItemDisplay imageSrc="assets/catalogue/pantalon.jpg"/> */}
-                            
-                            {/* RAPPELE changer mettre ça dans une page propre*/}
-                            <ModalTrigger id="modal-trigger" className="modal-trigger"
-                                OnClick={()=>{setProductId(index)}}
-                                body={
-                                    <CatalogItemDisplay name={"id-"+index} imageSrc="assets/catalogue/pantalon.jpg"
-                                />}
-                            />
-                            <ModalAbstration triggerId="modal-trigger"  size="extra-large"
-                                header={<></>}
-                                body={<ProductSheet productId={productId}/>}
-                                // footer={<button data-bs-dismiss="modal"></button>}
-                            />
-                            
+                            <Link to={"/product-sheet/"+index} className="catalog-link">
+                                
+                                <CatalogItemDisplay name={"id-"+index} imageSrc="assets/catalogue/pantalon.jpg"/>
+
+                            </Link>
                         </div>
                     )
                 }

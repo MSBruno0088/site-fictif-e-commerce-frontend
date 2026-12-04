@@ -2,6 +2,7 @@
 import { Dropdown } from "../components/Dropdown"
 import { ModalAbstration } from "../components/ModalAbstraction"
 import { ModalTrigger } from "../components/ModalTrigger"
+import { ImageContainer } from "../components/ImageContainer"
 
 export function Tests() {
     return (
@@ -85,6 +86,8 @@ export function Tests() {
                 </label>
             </div>
 
+            {/* IMAGE CONTAINER  */}
+            <ImageContainer alt="obc"    maxWidth="20em"  src="assets/catalogue/pantalon.jpg"/>
         </div>
     )
 }

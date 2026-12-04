@@ -1,0 +1,116 @@
+import React, { useEffect, useState } from "react";
+
+
+
+interface FilterOption {
+    name: string, 
+    idPrefix: string, 
+    checked?: boolean, 
+    onChange?:React.ChangeEventHandler<HTMLInputElement>,
+}
+
+
+// idPrefix-name
+export function FilterOption(_props: FilterOption) {
+    return (
+        <div style={{marginTop: "1em"}}>
+            <input type="checkbox" className="btn-check" checked={_props.checked} onChange={_props.onChange} id={_props.idPrefix+"-"+_props.name} autoComplete="off"/>
+            <label className="btn btn-outline-primary" htmlFor={_props.idPrefix+"-"+_props.name}>{_props.name}</label>
+        </div>
+    )
+}
+
+
+export class FilterState {
+    public name: string;
+    public checked: boolean = false;
+    constructor(name:string, checked?: boolean) {
+        this.name = name;
+        if (checked !== undefined) 
+            this.checked = checked;
+    }
+}
+
+
+export function FiltersDisplay(
+    filtersNames: string[],
+    idPrefix: string,
+    // TODO
+    onFilterToggle?: (filter: FilterState) =>void,
+    onAllFiltersToggle?: (chacked: boolean) =>void,
+
+): React.ReactNode[] {
+
+    const [filters, setFilters] = useState<FilterState[]>([]);
+    const [allFiltersOption, setAllFiltersOption] = useState<boolean>(false);
+
+    // IMPORTANT
+    useEffect(()=>{
+        const filters = filtersNames.map((name)=>{
+            return new FilterState(name, false);
+        })
+        setFilters(filters);
+    }, [])
+
+
+    const handleFilterToggle = (index: number) =>{
+
+        const updated = filters.map((filters, _index) => {
+            if (_index === index){
+                filters.checked = !filters.checked;   // c like
+                return filters; 
+            }
+            return filters;
+        })
+        console.log("filter "+filters.at(index)?.name+" toggled! checked: "+filters.at(index)?.checked);
+        // on filter toggle
+        setFilters(updated);
+        
+    }
+    const handleAllFiltersOptionToggle = () => {
+        
+        if (allFiltersOption === true)
+        {
+            setAllFiltersOption(false);
+            // uncheck all categories
+            const updated = filters.map((filter)=>{
+                filter.checked = false;
+                return filter;            // anoying 
+            });
+            
+            setFilters(updated);
+        }
+        else 
+        {
+            setAllFiltersOption(true);
+            // check all categories
+            const updated = filters.map((filter)=>{
+                filter.checked = true;
+                return filter;            // anoying 
+            });
+            
+            setFilters(updated);
+        }
+        console.log("all filters: "+allFiltersOption);
+
+    
+    }
+
+
+    return (
+        [
+            <FilterOption name={"touts"} idPrefix={idPrefix} 
+                checked={allFiltersOption} 
+                onChange={handleAllFiltersOptionToggle}
+            />,
+
+            ...filters.map((category, index)=> 
+                <FilterOption name={category.name} idPrefix={idPrefix}
+                    checked={category.checked}
+                    onChange={()=> (handleFilterToggle(index))}
+                />
+            
+            )
+        ]
+    )
+}

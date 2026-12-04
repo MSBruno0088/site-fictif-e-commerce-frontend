@@ -22,12 +22,27 @@ import { Login } from './pages/Login';
 import { Register } from './pages/Register';
 import { Verification } from './pages/VerificationCode';
 import { PasswordChange } from './pages/PasswordChange';
+import { ProductSheet } from './pages/ProductSheet';
+
+
+// RESET SCROLL "https://www.saurabhmisra.dev/react-router-reset-scroll-page-transition/"
+import { useLayoutEffect } from "react";
+import { Outlet, useLocation } from "react-router-dom"; 
+
 
 
 function App() {
-  
+  const location = useLocation();
+
+  useLayoutEffect(() => {
+      document.documentElement.scrollTo({ top:0, left:0, behavior: "instant" });
+  }, [location.pathname]);
+
   return (
     <div className="App">
+
+        <Outlet />
+
         <Navbar/>
             
           <Routes>
@@ -36,6 +51,7 @@ function App() {
 
             <Route path="/catalogue" element={<Catalogue/>} />
             
+            <Route path="/product-sheet/:productId" element={<ProductSheet/>}/>
             <Route path='/panier' element={<Cart/>}/>
             <Route path="/commande" element={<Commande/>}/>
             <Route path="/confirmation" element={<Confirmation/>}/>
