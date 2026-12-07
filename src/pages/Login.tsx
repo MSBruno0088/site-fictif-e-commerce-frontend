@@ -1,10 +1,10 @@
 import { useState } from "react"
 import "./Login.css"
 import { Link, useNavigate } from "react-router-dom"
+import React from "react";
 
 interface LoginProps {
-    currentUserId: number,
-    setCurrentUserId: (id:number)=>void,
+
 }
 
 export function Login(_props:LoginProps) {
@@ -20,7 +20,6 @@ export function Login(_props:LoginProps) {
             setPasswordInputType("password")
     }
 
-    _props.setCurrentUserId(5);
 
 
     return (
@@ -28,9 +27,9 @@ export function Login(_props:LoginProps) {
             <h3>Login</h3>
             <div className="form-login">
                 <label>Email</label>
-                <input type="text" placeholder="moi@exemple.com" size={40} maxLength={40}/>
+                <input id="email-input" type="text" placeholder="moi@exemple.com" size={40} maxLength={40}/>
                 <label>Mot de passe</label>
-                <input type={passwordInputType} placeholder="**********" size={40} maxLength={40}/>
+                <input id="password-input" type={passwordInputType} placeholder="**********" size={40} maxLength={40}/>
 
                                 
                 <div className='form-check'>               
@@ -48,12 +47,7 @@ export function Login(_props:LoginProps) {
                     </Link>
 
                     <button className="btn btn-primary " onClick={()=>{
-                        // send email and password to userController.login(), note: not implemented yet
-                        // if the resulting user id is not 0 
-                        //      navigate to accueil
-                        // else
-                        //      idk
-                        navigate("/")
+                        navigate("/login");
                     }}>Me connecter</button>
                 </div>
             </div>

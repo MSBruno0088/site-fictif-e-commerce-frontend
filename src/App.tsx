@@ -32,11 +32,7 @@ import { Outlet, useLocation } from "react-router-dom";
 
 
 function App() {
-  const [currentUserId, setCurrentUserId] = useState<number>(0);
 
-  const handleSetCurrentUserId = (id: number)=> {
-    setCurrentUserId(id);
-  }
 
   const location = useLocation();
 
@@ -49,19 +45,19 @@ function App() {
 
         <Outlet />
 
-        <Navbar currentUserId={currentUserId}/>
+        <Navbar />
             
           <Routes>
             <Route path="/" element={<Accueil/>} />
             <Route path="/tests" element={<Tests/>} /> 
 
-            <Route path="/catalogue" element={<Catalogue currentUserId={currentUserId}/>} />
+            <Route path="/catalogue" element={<Catalogue />} />
             
             <Route path="/product-sheet/:productId" element={<ProductSheet/>}/>
-            <Route path='/panier' element={<Cart currentUserId={currentUserId}/>}/>
+            <Route path='/panier' element={<Cart />}/>
             <Route path="/commande" element={<Commande/>}/>
             <Route path="/confirmation" element={<Confirmation/>}/>
-            <Route path="/login" element={<Login currentUserId={currentUserId} setCurrentUserId={handleSetCurrentUserId}/>}/>
+            <Route path="/login" element={<Login />}/>
             <Route path="/register" element={<Register/>}/>
             <Route path="/verification-code" element={<Verification/>}/>
             <Route path="/password-change" element={<PasswordChange/>}/>

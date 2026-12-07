@@ -24,7 +24,7 @@ Accessoires et autres : Chaussures, chapeaux, écharpes, sous-vêtements. ⁠
 */
 
 interface CatalogueProps {
-    currentUserId: number,
+
 }
 
 // for reference

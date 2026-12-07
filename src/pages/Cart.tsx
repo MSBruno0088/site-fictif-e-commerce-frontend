@@ -2,17 +2,21 @@ import './Cart.css'
 
 import { PanierItemDisplay } from '../components/CartItemDisplay'
 import { Link } from 'react-router-dom';
+import { useState } from 'react';
 
 interface CartProps {
-    currentUserId: number,
+
 }
 
-export function Cart( { currentUserId } :CartProps) {
+export function Cart( _props :CartProps) {
+
+    const [totalPrice, setTotalPrice] = useState<number>(0); 
 
     // exemple
     const produits: Array<number> = Array<number>(1,2,3,4,5);
 
-
+    
+    
     return (
         <span className="Panier">
             <h2>Mon Panier</h2>
@@ -29,7 +33,7 @@ export function Cart( { currentUserId } :CartProps) {
                     <button className='btn btn-danger'>Delete</button>
                 </div>
 
-                <p>Total: {29.99}</p>
+                <p>Total: {totalPrice}</p>
                 <Link to="/commande">
                     <button id='commande-button' className='btn btn-primary'>Commander</button>
                 </Link>

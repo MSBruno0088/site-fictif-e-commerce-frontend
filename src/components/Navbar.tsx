@@ -1,24 +1,18 @@
 
 import './Navbar.css';
 import { Dropdown } from './Dropdown';
-import { Link } from 'react-router-dom';
-import { usersController } from '../backend/controllers/UsersController';
+import { Link, useNavigate } from 'react-router-dom';
 
 interface NavbarProps {
-  currentUserId: number,
+  
 }
 
 
-export function Navbar({currentUserId }: NavbarProps) {
-  
-  const currentUser = usersController.getUserById(currentUserId);
-  
-  let isValidUser = false;
-  if (currentUser.id !== 0) {
-    isValidUser = true;
-  }
+export function Navbar(_props: NavbarProps) {
+  const navigate = useNavigate();
 
-  let userName = currentUser.name;
+
+  
 
   return (
     <header className='shadow-lg' id="navbar">
@@ -65,14 +59,26 @@ export function Navbar({currentUserId }: NavbarProps) {
           ]}/>
 
           <span>
-
-          {isValidUser && userName}
+            {/* {isValidUser && userName} */}
           </span>
-          <Link to={"/login"}>
-            <button className="btn btn-primary" onClick={()=>{}}>Profil</button>
-          </Link>
+
+          <button className="btn btn-primary" onClick={()=>{
+              // if (currentUser.type === "") {
+              //   navigate("/login");
+              // }
+              // else if (currentUser.type === "client") {
+              //   navigate("/")
+              // }
+              // else if (currentUser.type ===  "manager") {
+              //   navigate("/login");
+              // }
+              navigate("/login")
+          }}>
+              Login
+          </button>
+          
           <Link to="/panier">
-            <button className="btn btn-primary" onClick={()=>{}}>Panier</button>
+            <button className="btn btn-primary" onClick={()=>{}}>Mon panier</button>
           </Link>
       </div>
       
