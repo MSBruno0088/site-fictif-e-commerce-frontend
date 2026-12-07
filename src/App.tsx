@@ -21,24 +21,23 @@ import { Confirmation } from './pages/Confirmation';
 import { Login } from './pages/Login';
 import { Register } from './pages/Register';
 import { Verification } from './pages/VerificationCode';
-import { PasswordChange } from './pages/PasswordChange';
-import { ProductSheet } from './pages/ProductSheet';
+import { PasswordChange } from './pages/PasswordChange'; import { ProductSheet } from './pages/ProductSheet';
 
 
 // RESET SCROLL "https://www.saurabhmisra.dev/react-router-reset-scroll-page-transition/"
 import { useLayoutEffect, useState } from "react";
 import { Outlet, useLocation } from "react-router-dom"; 
-
+import type { User } from './api/entities/User';
 
 
 function App() {
-
 
   const location = useLocation();
 
   useLayoutEffect(() => {
       document.documentElement.scrollTo({ top:0, left:0, behavior: "instant" });
   }, [location.pathname]);
+
 
   return (
     <div className="App">

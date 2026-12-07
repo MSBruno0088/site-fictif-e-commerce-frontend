@@ -7,4 +7,3 @@
 - chercher, filtrer, ajouter et supprimer de leur panier, et commander des protuits désirés dans leur panier
 ### gestionaires
 - faire la gestion des produits
-
