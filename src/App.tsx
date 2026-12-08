@@ -28,9 +28,22 @@ import { PasswordChange } from './pages/PasswordChange'; import { ProductSheet }
 import { useLayoutEffect, useState } from "react";
 import { Outlet, useLocation } from "react-router-dom"; 
 import type { User } from './api/entities/User';
+import { Profile } from './pages/Profile';
 
 
 function App() {
+
+  const [currentUser, setCurrentUser] = useState<User | undefined>(undefined);
+  const [currentUserId, setCurrentUserId] = useState<number | undefined>(undefined);
+  
+  
+  const handleSetCurrentUser = (user: User | undefined)=>{
+    setCurrentUser(user);
+  }
+  
+  const handleSetCurrentUserId = (id: number)=> {
+    setCurrentUserId(id);
+  }
 
   const location = useLocation();
 
@@ -44,11 +57,11 @@ function App() {
 
         <Outlet />
 
-        <Navbar />
+        <Navbar setCurrentUser={setCurrentUser} setCurrentUserId={setCurrentUserId} currentUser={currentUser} />
             
           <Routes>
             <Route path="/" element={<Accueil/>} />
-            <Route path="/tests" element={<Tests/>} /> 
+            <Route path="/tests" element={<Tests />} /> 
 
             <Route path="/catalogue" element={<Catalogue />} />
             
@@ -56,12 +69,12 @@ function App() {
             <Route path='/panier' element={<Cart />}/>
             <Route path="/commande" element={<Commande/>}/>
             <Route path="/confirmation" element={<Confirmation/>}/>
-            <Route path="/login" element={<Login />}/>
+            <Route path="/login" element={<Login setCurrentUser={setCurrentUser} setCurrentUserId={setCurrentUserId}/>}/>
             <Route path="/register" element={<Register/>}/>
             <Route path="/verification-code" element={<Verification/>}/>
             <Route path="/password-change" element={<PasswordChange/>}/>
-            
-            
+            <Route path="/profile" element={<Profile setCurrentUser={setCurrentUser} setCurrentUserId={setCurrentUserId} currentUser={currentUser} />}/>
+
             
             <Route path="/page1" element={<Page1/>} />
             <Route path="/page2" element={<Page2/>} />

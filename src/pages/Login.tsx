@@ -2,9 +2,12 @@ import { useState } from "react"
 import "./Login.css"
 import { Link, useNavigate } from "react-router-dom"
 import React from "react";
+import type { User } from "../api/entities/User";
+import { usersApi } from "../api/repositories/UsersApi";
 
 interface LoginProps {
-
+    setCurrentUserId: (id: number | undefined)=>void;
+    setCurrentUser: (user: User | undefined)=>void;
 }
 
 export function Login(_props:LoginProps) {
@@ -47,7 +50,38 @@ export function Login(_props:LoginProps) {
                     </Link>
 
                     <button className="btn btn-primary " onClick={()=>{
-                        navigate("/login");
+                        const emailInput = document.getElementById("email-input") as HTMLInputElement;
+                        const passwordInput = document.getElementById("password-input") as HTMLInputElement;
+                        
+                        let email = emailInput.value;
+                        let password = passwordInput.value;
+                        
+                        console.log("email: "+email+" password: "+password);
+                        
+                        usersApi.login(email, password).then(([user,id])=>{
+                            
+                            if (id !== undefined && user !== undefined) {
+                                                        
+                                _props.setCurrentUserId(id);
+                                _props.setCurrentUser(user);
+                                console.log("you are logged in");
+                                console.log("name: "+user.name+" id: "+id);
+                                
+                                navigate("/");
+                            }
+                            else {
+                                console.log("failed to sign in");
+
+                                navigate("/login");
+                            }
+
+                        })
+
+                        
+
+                            
+
+                        
                     }}>Me connecter</button>
                 </div>
             </div>

@@ -9,7 +9,7 @@ const dataStructure: any = [
                     { 'category': { unique: false } },
                 ], 
                  
-                primaryKey: '_id' 
+                primaryKey: 'id' 
             },
         ],
     },

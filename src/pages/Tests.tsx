@@ -3,10 +3,32 @@ import { Dropdown } from "../components/Dropdown"
 import { ModalAbstration } from "../components/ModalAbstraction"
 import { ModalTrigger } from "../components/ModalTrigger"
 import { ImageContainer } from "../components/ImageContainer"
+import type { User } from "../api/entities/User"
+import { useEffect, useState } from "react"
+import { usersApi } from "../api/repositories/UsersApi"
 
-export function Tests() {
+interface TestsProps {
+}
 
+export function Tests(_props: TestsProps) {
+
+    const [users, setUsers] = useState<User[]>([]);
     
+    useEffect(()=>{
+
+        
+        const result  = usersApi.getAllUsers();
+        if (result !== undefined ) {
+            result.then((users)=>{
+                if (users !== undefined)
+                {
+                    setUsers(users);
+                    // users.map(...)
+                }
+            })
+        } 
+    }, []);
+
     
     return (
         <div style={{padding: "2em"}}>
@@ -97,6 +119,21 @@ export function Tests() {
             <div>comptes:</div>
             
             {/* ... */}
+            {
+
+                users.map((user, index)=>
+                    <div key={index}>
+                        <hr />
+                        <div>name: {user.name}</div>
+                        <div>email: {user.email}</div>
+                        <div>password: {user.password}</div>
+                        <div>role: {user.role}</div>
+                    </div>    
+                )
+            }
+
+            <div>user {1}</div>
+            {}
 
             <div>produits</div>
 

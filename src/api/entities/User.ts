@@ -5,9 +5,12 @@ export interface User {
     name: string,
     email: string,
     password: string,
+    role: string,       // "none" ,"client", "manager"
 }
 
-
+/*
+    controller -> service -> repository -> entity
+*/
 
 // export class User {
 //     public id: number = 0;

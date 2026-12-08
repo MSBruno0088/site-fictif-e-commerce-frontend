@@ -48,9 +48,7 @@ export function Cart( _props :CartProps) {
                 }
             </div>
 
-            
 
-            
         </span>
     )
 }

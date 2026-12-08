@@ -41,13 +41,13 @@ export function Catalogue(_props: CatalogueProps): React.JSX.Element {
     return (
         <div style={{padding: "1em"}}>
             <div className="filters-container">
-                <Dropdown btnClass="btn btn-secondary" name="Catégorie" autoclose="outside"
+                <Dropdown className="btn btn-secondary" name="Catégorie" autoclose="outside"
                     elements={
                         [...FiltersDisplay(categories, "category")]
                     }
                     />
                     
-                <Dropdown btnClass="btn btn-secondary" name="Prix" autoclose="outside"
+                <Dropdown className="btn btn-secondary" name="Prix" autoclose="outside"
                     elements={[
                         <div>
                             <label style={{margin: "1em"}}>Min</label>
@@ -59,7 +59,7 @@ export function Catalogue(_props: CatalogueProps): React.JSX.Element {
                         </div>
                     ]}
                 />
-                <Dropdown btnClass="btn btn-secondary" name="Type" autoclose="outside"
+                <Dropdown className="btn btn-secondary" name="Type" autoclose="outside"
                     elements={
                         // [
                         
@@ -77,7 +77,7 @@ export function Catalogue(_props: CatalogueProps): React.JSX.Element {
                         
                     }
                 />
-                <Dropdown btnClass="btn btn-secondary" name="Couleur" autoclose="outside"
+                <Dropdown className="btn btn-secondary" name="Couleur" autoclose="outside"
                     elements={[
                         
                         // FilterOption("Tout", "Couleur"),
@@ -95,7 +95,7 @@ export function Catalogue(_props: CatalogueProps): React.JSX.Element {
                     ]}
                 />
                 
-                <Dropdown btnClass="btn btn-secondary" name="Taile" autoclose="outside"
+                <Dropdown className="btn btn-secondary" name="Taile" autoclose="outside"
                     elements={[
                         // FilterOption("Tous", "Taile"),
                         // FilterOption("XP", "Taile"),
@@ -110,7 +110,7 @@ export function Catalogue(_props: CatalogueProps): React.JSX.Element {
             </div>
 
             <div className="items-display">
-                {// js
+                {
                     produits.map((_num,index) => 
                         <div className="item-page-chager">
 
