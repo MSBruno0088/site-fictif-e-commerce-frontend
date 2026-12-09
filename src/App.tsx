@@ -29,22 +29,18 @@ import { useLayoutEffect, useState } from "react";
 import { Outlet, useLocation } from "react-router-dom"; 
 import type { User } from './api/entities/User';
 import { Profile } from './pages/Profile';
+import { DBManagement } from './pages/DBManagement';
 
 
 function App() {
 
   const [currentUser, setCurrentUser] = useState<User | undefined>(undefined);
-  const [currentUserId, setCurrentUserId] = useState<number | undefined>(undefined);
   
   
   const handleSetCurrentUser = (user: User | undefined)=>{
     setCurrentUser(user);
   }
   
-  const handleSetCurrentUserId = (id: number)=> {
-    setCurrentUserId(id);
-  }
-
   const location = useLocation();
 
   useLayoutEffect(() => {
@@ -57,7 +53,7 @@ function App() {
 
         <Outlet />
 
-        <Navbar setCurrentUser={setCurrentUser} setCurrentUserId={setCurrentUserId} currentUser={currentUser} />
+        <Navbar setCurrentUser={setCurrentUser} currentUser={currentUser} />
             
           <Routes>
             <Route path="/" element={<Accueil/>} />
@@ -69,11 +65,14 @@ function App() {
             <Route path='/panier' element={<Cart />}/>
             <Route path="/commande" element={<Commande/>}/>
             <Route path="/confirmation" element={<Confirmation/>}/>
-            <Route path="/login" element={<Login setCurrentUser={setCurrentUser} setCurrentUserId={setCurrentUserId}/>}/>
+            <Route path="/login" element={<Login setCurrentUser={setCurrentUser}/>}/>
             <Route path="/register" element={<Register/>}/>
             <Route path="/verification-code" element={<Verification/>}/>
             <Route path="/password-change" element={<PasswordChange/>}/>
-            <Route path="/profile" element={<Profile setCurrentUser={setCurrentUser} setCurrentUserId={setCurrentUserId} currentUser={currentUser} />}/>
+            <Route path="/profile" element={<Profile setCurrentUser={setCurrentUser} currentUser={currentUser} />}/>
+            
+            
+            <Route path="/db-management" element={<DBManagement currentUser={currentUser} />}/>
 
             
             <Route path="/page1" element={<Page1/>} />

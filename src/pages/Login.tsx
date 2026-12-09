@@ -3,10 +3,9 @@ import "./Login.css"
 import { Link, useNavigate } from "react-router-dom"
 import React from "react";
 import type { User } from "../api/entities/User";
-import { usersApi } from "../api/repositories/UsersApi";
+import { usersApi } from "../api/UsersApi";
 
 interface LoginProps {
-    setCurrentUserId: (id: number | undefined)=>void;
     setCurrentUser: (user: User | undefined)=>void;
 }
 
@@ -42,7 +41,7 @@ export function Login(_props:LoginProps) {
                 
                 <div className="login-butons">
                     
-                    <Link to={"register"}>
+                    <Link to={"/register"}>
                         <button className="btn btn-outline-primary">je n'ai pas un compte</button>
                     </Link>
                     <Link to={"/verification-code"}>
@@ -58,14 +57,13 @@ export function Login(_props:LoginProps) {
                         
                         console.log("email: "+email+" password: "+password);
                         
-                        usersApi.login(email, password).then(([user,id])=>{
+                        usersApi.login(email, password).then((user)=>{
                             
-                            if (id !== undefined && user !== undefined) {
+                            if (user !== undefined) {
                                                         
-                                _props.setCurrentUserId(id);
                                 _props.setCurrentUser(user);
                                 console.log("you are logged in");
-                                console.log("name: "+user.name+" id: "+id);
+                                console.log("name: "+user.name+" id: "+user.id);
                                 
                                 navigate("/");
                             }

@@ -11,8 +11,10 @@
 
 
 ## TODO
-- systeme d'utilisateurs
+- systeme de clients 
 - systeme de produits
+- registrer utilisateurs - fait 
+
 
 ## entités
 ### clients
@@ -20,3 +22,7 @@
 - email
 - mot de passe
 
+### produit
+- nom
+- marque
+- prix

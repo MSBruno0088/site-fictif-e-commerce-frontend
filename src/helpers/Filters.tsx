@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 
 
 
-interface FilterOption {
+interface FilterDisplayProps {
     name: string, 
     idPrefix: string, 
     checked?: boolean, 
@@ -11,7 +11,7 @@ interface FilterOption {
 
 
 // idPrefix-name
-export function FilterOption(_props: FilterOption) {
+export function FilterDisplay(_props: FilterDisplayProps) {
     return (
         <div style={{marginTop: "1em"}}>
             <input type="checkbox" className="btn-check" checked={_props.checked} onChange={_props.onChange} id={_props.idPrefix+"-"+_props.name} autoComplete="off"/>
@@ -32,7 +32,7 @@ export class FilterState {
 }
 
 
-export function FiltersDisplay(
+export function FiltersList(
     filtersNames: string[],
     idPrefix: string,
     // TODO
@@ -108,13 +108,13 @@ export function FiltersDisplay(
 
     return (
         [
-            <FilterOption name={"touts"} idPrefix={idPrefix} 
+            <FilterDisplay name={"touts"} idPrefix={idPrefix} 
                 checked={allFiltersOption} 
                 onChange={handleAllFiltersOptionToggle}
             />,
 
             ...filters.map((category, index)=> 
-                <FilterOption name={category.name} idPrefix={idPrefix}
+                <FilterDisplay name={category.name} idPrefix={idPrefix}
                     checked={category.checked}
                     onChange={()=> (handleFilterToggle(index))}
                 />

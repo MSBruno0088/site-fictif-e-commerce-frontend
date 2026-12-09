@@ -1,0 +1,38 @@
+
+
+.DBManagement {
+    min-height: 100vh;
+    padding: 2em;
+
+    font-size: 1.2em;
+}
+
+
+
+.vertical-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.user-display {
+    display: flex;
+    background-color: rgb(194, 194, 194);
+    border-radius: 1em;
+    padding: 0.4em;   
+    min-width: 18em; 
+}
+
+.users-info div{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    margin: 0em;
+}
+
+
+.users-actions {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    margin-left: auto;
+}

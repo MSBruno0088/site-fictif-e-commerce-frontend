@@ -9,7 +9,6 @@ import { Profile } from '../pages/Profile';
 
 interface NavbarProps {
   currentUser: User | undefined,
-  setCurrentUserId: (id: number | undefined)=>void;
   setCurrentUser: (user: User | undefined)=>void;
 }
 
@@ -59,6 +58,11 @@ export function Navbar(_props: NavbarProps) {
                 <div>Changer mot de passe</div>
             </Link>,
             
+            
+            <Link to={"/db-management"}>
+              <div>Data Management</div>
+            </Link>,
+
             <Link to={"/tests"}>
               <div>Tests</div>
             </Link>,
@@ -70,14 +74,26 @@ export function Navbar(_props: NavbarProps) {
           {/* <span>{isValidUser && _props.currentUser?.role}</span> */}
           
           {
+            isValidUser && _props.currentUser?.role === "manager" &&
+
+            <div>
+              <Link to={"/db-management"}>
+                <button className='btn btn-outline-dark'> Database Management</button>
+              </Link>
+            </div>
+          }
+
+          {
             isValidUser && _props.currentUser?.role !== "none" ?
 
               <Dropdown className='btn btn-primary' autoclose='outside'
-                name={isValidUser ? _props.currentUser?.name:"Login"}
+                // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/split
+                // https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Global_Objects/String/substring
+                name={_props.currentUser?.name.split(" ").at(0)?.substring(0, 10 )}
                 onClick={()=>{}}
                 elements={[
                   <div>
-                      <Profile setCurrentUser={_props.setCurrentUser} setCurrentUserId={_props.setCurrentUserId} currentUser={_props.currentUser}/>
+                      <Profile setCurrentUser={_props.setCurrentUser} currentUser={_props.currentUser}/>
                   </div>
                 ]}
               />
@@ -92,12 +108,9 @@ export function Navbar(_props: NavbarProps) {
               }}>
                   {/* {isValidUser ? _props.currentUser?.name: "Login"} */}
                   Login
-                  
               </button>
 
           }
-          
-          
 
           
           <Link to="/panier">

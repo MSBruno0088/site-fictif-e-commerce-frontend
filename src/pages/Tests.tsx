@@ -5,7 +5,9 @@ import { ModalTrigger } from "../components/ModalTrigger"
 import { ImageContainer } from "../components/ImageContainer"
 import type { User } from "../api/entities/User"
 import { useEffect, useState } from "react"
-import { usersApi } from "../api/repositories/UsersApi"
+import { usersApi } from "../api/UsersApi"
+import type { Product } from "../api/entities/Product"
+import { productsApi } from "../api/ProductsApi"
 
 interface TestsProps {
 }
@@ -13,10 +15,9 @@ interface TestsProps {
 export function Tests(_props: TestsProps) {
 
     const [users, setUsers] = useState<User[]>([]);
+    const [products, setProducts] = useState<Product[]>([]);
     
     useEffect(()=>{
-
-        
         const result  = usersApi.getAllUsers();
         if (result !== undefined ) {
             result.then((users)=>{
@@ -28,6 +29,18 @@ export function Tests(_props: TestsProps) {
             })
         } 
     }, []);
+
+    useEffect(()=>{
+        const result = productsApi.getAllProducts();
+        if (result !== undefined) {
+            result.then((products)=>{
+                if (products !== undefined){
+                    setProducts(products);
+                }
+            });
+        }
+
+    },[]);
 
     
     return (
@@ -114,30 +127,51 @@ export function Tests(_props: TestsProps) {
             {/* IMAGE CONTAINER  */}
             <ImageContainer alt="obc"    maxWidth="20em"  src="assets/catalogue/pantalon.jpg"/>
 
-            {/* Users */}
 
-            <div>comptes:</div>
+            <div style={{display: "flex", justifyContent: "space-evenly"}}>
+                
+                <div style={{display: "flex", flexDirection: "column"}}>
+                    
+                    <div>comptes:</div>
             
-            {/* ... */}
-            {
+                    {
 
-                users.map((user, index)=>
-                    <div key={index}>
-                        <hr />
-                        <div>name: {user.name}</div>
-                        <div>email: {user.email}</div>
-                        <div>password: {user.password}</div>
-                        <div>role: {user.role}</div>
-                    </div>    
-                )
-            }
+                        users.map((user, index)=>
+                            <div key={index}>
+                                <hr />
+                                {user.id !== undefined && <div>id: {user.id}</div>}
+                                <div>nom: {user.name}</div>
+                                <div>email: {user.email}</div>
+                                <div>mot de passe: {user.password}</div>
+                                <div>role: {user.role}</div>
+                            </div>    
+                        )
+                    }
+                </div>
+                <div style={{display: "flex", flexDirection: "column"}}>
+                    <div>produits</div>
+                    
+                    {
+                        products.map((product, index)=> (
+                            <div key={index}>
+                                <hr />
+                                {product.id !== undefined && <div>id: {product.id} </div>} 
+                                
+                                <div>nom: {product.name} </div>
+                                <div>marque: {product.price} </div>
+                                <div>prix: {product.price} </div>
+                            </div>
+                        ))
+                    }
 
-            <div>user {1}</div>
-            {}
+                </div>
+                
 
-            <div>produits</div>
+            </div>
 
-            {/* ... */}
+            
+
+            
 
         </div>
     )

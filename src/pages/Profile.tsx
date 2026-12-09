@@ -4,7 +4,6 @@ import './Profile.css'
 
 interface ProfileProps {
     currentUser?: User,
-    setCurrentUserId: (id: number | undefined)=>void;
     setCurrentUser: (user: User | undefined)=>void;
 }
 
@@ -23,7 +22,6 @@ export function Profile(_props: ProfileProps) {
                 <button className='btn btn-outline-danger'
                     onClick={()=>{
                         _props.setCurrentUser(undefined);
-                        _props.setCurrentUserId(undefined);
                         navigate(-1);
                     }}    
                 >

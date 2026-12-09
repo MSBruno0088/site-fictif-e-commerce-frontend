@@ -6,7 +6,9 @@ import "./Catalogue.css"
 import { Dropdown } from "../components/Dropdown"
 import { CatalogItemDisplay } from "../components/CatalogItemDisplay";
 import { Link } from "react-router-dom";
-import { FilterOption, FiltersDisplay, FilterState } from "../components/Filters";
+import { FilterDisplay, FiltersList, FilterState } from "../helpers/Filters";
+import type { Product } from "../api/entities/Product";
+import { productsApi } from "../api/ProductsApi";
 
 
 
@@ -32,8 +34,20 @@ interface CatalogueProps {
 // useEffect = https://www.w3schools.com/react/react_useeffect.asp
 export function Catalogue(_props: CatalogueProps): React.JSX.Element {
 
-    // exemple
-    const produits: Array<number> = Array<number>(1,2,3,4,5);
+    const [products, setProducts] = useState<Product[]>([]);
+
+    useEffect(()=>{
+        const result = productsApi.getAllProducts();
+        if (result !== undefined){
+            result.then((_products)=>{
+                if (_products !== undefined){
+                    setProducts(_products);
+                }
+            })
+        }
+    },[]);
+
+    // const produits: Array<number> = Array<number>(1,2,3,4,5);
     
     const categories: string[] = ["Homme", "Femme", "Enfants", "Jeunes"]; 
     const types = ["Haut", "Bas", "Ensemble", "Sur-vetements", "Accessoire et autres"];
@@ -42,12 +56,14 @@ export function Catalogue(_props: CatalogueProps): React.JSX.Element {
         <div style={{padding: "1em"}}>
             <div className="filters-container">
                 <Dropdown className="btn btn-secondary" name="Catégorie" autoclose="outside"
+                    toggle={true}
                     elements={
-                        [...FiltersDisplay(categories, "category")]
+                        [...FiltersList(categories, "category")]
                     }
                     />
                     
                 <Dropdown className="btn btn-secondary" name="Prix" autoclose="outside"
+                    toggle={true}
                     elements={[
                         <div>
                             <label style={{margin: "1em"}}>Min</label>
@@ -60,6 +76,7 @@ export function Catalogue(_props: CatalogueProps): React.JSX.Element {
                     ]}
                 />
                 <Dropdown className="btn btn-secondary" name="Type" autoclose="outside"
+                    toggle={true}
                     elements={
                         // [
                         
@@ -73,11 +90,12 @@ export function Catalogue(_props: CatalogueProps): React.JSX.Element {
                         // ]
                         
 
-                        [...FiltersDisplay(types,"type")]
+                        [...FiltersList(types,"type")]
                         
                     }
                 />
                 <Dropdown className="btn btn-secondary" name="Couleur" autoclose="outside"
+                    toggle={true}
                     elements={[
                         
                         // FilterOption("Tout", "Couleur"),
@@ -96,6 +114,7 @@ export function Catalogue(_props: CatalogueProps): React.JSX.Element {
                 />
                 
                 <Dropdown className="btn btn-secondary" name="Taile" autoclose="outside"
+                    toggle={true}
                     elements={[
                         // FilterOption("Tous", "Taile"),
                         // FilterOption("XP", "Taile"),
@@ -111,12 +130,16 @@ export function Catalogue(_props: CatalogueProps): React.JSX.Element {
 
             <div className="items-display">
                 {
-                    produits.map((_num,index) => 
-                        <div className="item-page-chager">
+                    products.map((product) => 
+                        <div className="item-page-chager" key={product.id}>
 
-                            <Link to={"/product-sheet/"+index} className="catalog-link">
+                            <Link to={"/product-sheet/"+product.id} className="catalog-link">
                                 
-                                <CatalogItemDisplay name={"id-"+index} imageSrc="assets/catalogue/pantalon.jpg"/>
+                                <CatalogItemDisplay name={product.name} 
+                                    price={product.price} 
+                                    supplier={product.brand}  
+                                    imageSrc="assets/catalogue/pantalon.jpg"
+                                />
 
                             </Link>
                         </div>

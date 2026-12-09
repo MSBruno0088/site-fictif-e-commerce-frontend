@@ -3,6 +3,9 @@ import './ProductSheet.css'
 import { ImageContainer } from '../components/ImageContainer'
 import { CatalogItemDisplay } from '../components/CatalogItemDisplay';
 import { Link,  useParams } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import type { Product } from '../api/entities/Product';
+import { productsApi } from '../api/ProductsApi';
 
 // interface ProductSheetProps {
 
@@ -12,9 +15,36 @@ import { Link,  useParams } from 'react-router-dom';
 
 export function ProductSheet() {
 
-    // avoir acces aux produits necessaire
+    const [product, setProduct] = useState<Product | undefined>();
+
     const { productId } = useParams();
     
+    // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/Number
+    const pId = productId !== undefined ? Number(productId) : 0;    
+    
+    console.log("id: "+pId );
+
+    useEffect(()=>{
+        const result = productsApi.getProduct(pId);
+        if (result !== undefined){
+            
+            result.then((_product)=>{
+                if (_product !== undefined){
+                    setProduct(_product);
+                    console.log("product found!");
+                }
+                else {
+                    console.log("product is undefined");
+                }
+            })
+        }
+        else {
+            console.log("result of request product by id is undefined");
+        }
+
+    },[]);
+
+
     // examples
     let categories = ["Homme", "Femmme", "Jeunes", "Enfants"];
     let couleurs = ["rouge", "bleu", "jaune", "violet"];
@@ -25,21 +55,20 @@ export function ProductSheet() {
 
     return (
         <div className='ProductSheet'>
-            
 
             <div className='fiche'>
             <ImageContainer alt='abcd' maxHeight="20em" maxWidth='20em' src="/assets/catalogue/pantalon.jpg"/>
             
             
                 <span className='fiche-infos'>
-                    <p>Nom: {"id-"+productId} </p>
-                    <p>Fourniseur: {} </p>
+                    <p>Nom: {product?.name} </p>
+                    <p>Fourniseur: {product?.brand} </p>
                     <p>Categories: {categories.map((e)=>e+", ")}</p>
                     <p>Couleurs: {couleurs.map((c)=>c+" ,")} </p>
                     <p>Tailles:   </p>
                     <p> {
-                            tailes.map((taile)=> 
-                            <span style={{margin: "0.4em"}}>
+                            tailes.map((taile, index)=> 
+                            <span style={{margin: "0.4em"}} key={index}>
                                 
                                 <input type="checkbox" onClick={()=>{}} className="btn-check" id={taile} autoComplete="off"/>
                                 <label className="btn btn-outline-primary" htmlFor={taile}>{taile}</label>
@@ -51,7 +80,7 @@ export function ProductSheet() {
                     <p>Discription: Lorem, ipsum dolor sit amet consectetur adipisicing elit. Corporis, ab repellendus, ea quaerat id laboriosam fugiat eos autem placeat, illo nemo. Unde praesentium repellat nesciunt autem ut et corrupti quasi?</p>
                     
 
-                    <p style={{fontSize:"1.6em"}}>Prix: {} </p>
+                    <p style={{fontSize:"1.6em"}}>Prix: {product?.price} </p>
 
                     <div>
                         <button onClick={()=>{}} style={{justifyContent: "end"}} className='btn btn-danger'>Ajouter au panier</button>
@@ -68,7 +97,9 @@ export function ProductSheet() {
                         
                         <Link to={"/product-sheet/"+index} style={
                             {textDecoration: "none",color: "black",}
-                            }>
+                            }
+                            key={index}
+                        >
                             
                             <CatalogItemDisplay name={"id-"+index} imageSrc="/assets/catalogue/pantalon.jpg"/>
                             

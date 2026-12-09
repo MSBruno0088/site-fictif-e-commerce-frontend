@@ -5,7 +5,7 @@ import { ImageContainer } from "./ImageContainer";
 interface CatalogItemDisplayProps {
     imageSrc?: string,
     name?: string,
-    price?: string,
+    price?: number,
     supplier?: string   // fourniseur 
 }
 
