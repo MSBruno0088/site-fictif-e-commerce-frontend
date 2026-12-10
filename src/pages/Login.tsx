@@ -3,7 +3,7 @@ import "./Login.css"
 import { Link, useNavigate } from "react-router-dom"
 import React from "react";
 import type { User } from "../api/entities/User";
-import { usersApi } from "../api/UsersApi";
+import { usersRepository } from "../api/UsersRepository";
 
 interface LoginProps {
     setCurrentUser: (user: User | undefined)=>void;
@@ -57,7 +57,7 @@ export function Login(_props:LoginProps) {
                         
                         console.log("email: "+email+" password: "+password);
                         
-                        usersApi.login(email, password).then((user)=>{
+                        usersRepository.login(email, password).then((user)=>{
                             
                             if (user !== undefined) {
                                                         

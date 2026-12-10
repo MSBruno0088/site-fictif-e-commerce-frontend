@@ -4,22 +4,22 @@ import App from './App.tsx'
 
 import { BrowserRouter } from 'react-router-dom'
 import { StrictMode } from 'react';
-import { usersApi } from './api/UsersApi.ts';
-import { productsApi } from './api/ProductsApi.ts';
+import { usersRepository } from './api/UsersRepository.ts';
+import { productsRepository } from './api/ProductsRepository.ts';
 
 
 // USERS
 
-// usersApi.createUser(
+// usersRepository.createUser(
 //     {name: "kakashi", email: "kakashi@konoha.com", password: "kakashi", role: "manager"}
 // );
-// usersApi.createUser(
+// usersRepository.createUser(
 //     {name: "naruto", email: "naruto@konoha.com", password: "naruto", role: "client"}
 // );
-// usersApi.createUser(
+// usersRepository.createUser(
 //     {name: "sasuke", email: "sasuke@konoha.com", password: "sasuke", role: "client"}
 // );
-// usersApi.createUser(
+// usersRepository.createUser(
 //     {name: "sakura", email: "sakura@konoha.com", password: "sakura", role: "client"}
 // );
 
@@ -27,15 +27,16 @@ import { productsApi } from './api/ProductsApi.ts';
 // PRODUCTS
 
 
-// productsApi.createProduct(
-//     {name: "Pantalon", brand: "zara", price: 12.99}
+// productsRepository.createProduct(
+//     {name: "Pantalon", brand: "zara", price: 12.99, quantityAvailable: 2}
 // );
-// productsApi.createProduct(
-//     {name: "Chamise", brand: "zara", price: 8.99}
+// productsRepository.createProduct(
+//     {name: "Chamise", brand: "zara", price: 8.99, quantityAvailable: 5}
 // );
-// productsApi.createProduct(
-//     {name: "T-shirt", brand: "zara", price: 4.99}
+// productsRepository.createProduct(
+//     {name: "T-shirt", brand: "zara", price: 4.99, quantityAvailable: 10}
 // );
+
 
 
 createRoot(document.getElementById('root')!).render(

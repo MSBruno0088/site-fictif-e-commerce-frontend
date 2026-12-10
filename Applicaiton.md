@@ -26,3 +26,10 @@
 - nom
 - marque
 - prix
+
+### product validation
+- nom: 3 characters min 
+- marque: 2 character min
+- prix: supérieur à 0
+- quantité: supérieur à 0 
+

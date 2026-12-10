@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import './Register.css'
 import { Link, useNavigate } from 'react-router-dom'
-import { usersApi } from '../api/UsersApi'
+import { usersRepository } from '../api/UsersRepository'
 import type { User } from '../api/entities/User';
 
 /*
@@ -21,7 +21,7 @@ export function Register(_props: RegisterProps) {
 
     
     useEffect(()=>{
-        const result = usersApi.getAllUsers();
+        const result = usersRepository.getAllUsers();
         if (result !== undefined) {
             result.then((_users)=>{
                 if (_users !== undefined) {
@@ -87,7 +87,7 @@ export function Register(_props: RegisterProps) {
                         let confirmPassword = confirmPasswordInput?.value;
 
                         // validation
-                        if (name.length > 12){
+                        if (name.length > 20){
                             setMessage("le nom est trop grand");
                             return;
                         }
@@ -123,7 +123,7 @@ export function Register(_props: RegisterProps) {
                             return;
                         }
 
-                        usersApi.createUser(
+                        usersRepository.createUser(
                             {name: name, email: email,password: password, role: "client"}
                         );
 

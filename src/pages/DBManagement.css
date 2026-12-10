@@ -4,7 +4,7 @@
     min-height: 100vh;
     padding: 2em;
 
-    font-size: 1.2em;
+    font-size: 1.1em;
 }
 
 
@@ -12,17 +12,19 @@
 .vertical-container {
     display: flex;
     flex-direction: column;
+    align-items: center;
+    gap: 1em;
 }
 
-.user-display {
+.dbm-item-display {
     display: flex;
     background-color: rgb(194, 194, 194);
     border-radius: 1em;
     padding: 0.4em;   
-    min-width: 18em; 
+    min-width: 24em; 
 }
 
-.users-info div{
+.dbm-info div{
     display: flex;
     flex-direction: column;
     justify-content: space-evenly;
@@ -30,9 +32,24 @@
 }
 
 
-.users-actions {
+.dbm-actions {
     display: flex;
     flex-direction: column;
     justify-content: space-evenly;
     margin-left: auto;
+}
+
+
+.editing-form {
+}
+
+.editing-form label{
+    display: block;
+}
+
+.dbm-product-actions {
+    display: flex;
+    justify-content: flex-end;
+    width: 100%;  /* necessary */    
+    
 }

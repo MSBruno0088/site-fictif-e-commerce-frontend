@@ -1,11 +1,20 @@
 import { useNavigate } from "react-router-dom";
 import type { User } from "../api/entities/User"
-import { use, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
 import "./DBManagement.css"
+
 import type { Product } from "../api/entities/Product";
-import { usersApi } from "../api/UsersApi";
-import { productsApi } from "../api/ProductsApi";
+import { usersRepository } from "../api/UsersRepository";
+import { productsRepository } from "../api/ProductsRepository";
+import { ModalTrigger } from "../components/ModalTrigger";
+import { ModalAbstraction } from "../components/ModalAbstraction";
+import { DBMProductEditiingModal } from "../components/DBMProductEditiingModal";
+import { DBMProductDisplay } from "../components/DBMProductDisplay";
+import { DBMUserDisplay } from "../components/DBMUserDisplay";
+import { DBMProductAddingModal } from "../components/DBMProductAddingModal";
+
+
 
 interface DBManagementProps {
     currentUser: User | undefined;
@@ -16,27 +25,31 @@ export function DBManagement(_props: DBManagementProps) {
     const  [users, setUsers] = useState<User[]>([]);
     const  [products, setProducts] = useState<Product[]>([]);
     
-    useEffect(()=>{
-        const result = usersApi.getAllUsers();
-        if (result !== undefined) {
-            result.then((_users)=>{
-                if (_users !== undefined){
-                    setUsers(_users);
-                }
-            })
-        }
-    }, []);
-
     
-    useEffect(()=>{
-        const result = productsApi.getAllProducts();
-        if (result !== undefined) {
-            result.then((_products)=>{
+    const updateDiplays = ()=> {
+        // products
+        const productsPromise = productsRepository.getAllProducts();
+        if (productsPromise !== undefined) {
+            productsPromise.then((_products)=>{
                 if (_products !== undefined){
                     setProducts(_products);
                 }
             })
         }
+
+        // users
+        const usersPromise = usersRepository.getAllUsers();
+        if (usersPromise !== undefined) {
+            usersPromise.then((_users)=>{
+                if (_users !== undefined){
+                    setUsers(_users);
+                }
+            })
+        }
+    }
+
+    useEffect(()=>{
+        updateDiplays();
     }, []);
 
     
@@ -64,30 +77,51 @@ export function DBManagement(_props: DBManagementProps) {
             <div style={{display: "flex", justifyContent: "space-evenly"}}>
                 
                 {/* users display */}
-                <div> 
+                <div  className="vertical-container"> 
                     <h3>Comptes</h3>
-                    {/* foreach user */}
-                    <div>
-                        <div className="user-display">
-                            <div className="users-info">
-                                <div>id: {} </div>
-                                <div>nom: {} </div>
-                                <div>email: {} </div>
-                                <div>role: {} </div>
-                            </div>
-                            <div className="users-actions">
-                                <button className="btn btn-primary btn-sm">modifier</button>
-                                <button className="btn btn-danger btn-sm">supprimer</button>
-                            </div>
 
-                        </div>
-                    </div>
+                    {
+                        users.map((user)=>
+                            <div key={user.id}>
+                                <DBMUserDisplay user={user} />
+                            </div>
+                        )
+                    }
+                    
+                    
                     {/*  */}
 
                 </div>
                 {/* products display */}
                 <div className="vertical-container">
                     <h3>Produits</h3>
+                    <div className="dbm-product-actions">
+                        
+                        <ModalTrigger id="add-product" 
+                            body={"ajouter un produit"}
+                        />
+
+                        <DBMProductAddingModal   triggerId="add-product"
+                            updateDisplays={updateDiplays}
+                        />
+                        <ModalAbstraction  triggerId="failed-to-add-product"
+                            
+                            body={
+                                <div style={{color: "red"}}>
+                                    <h3>L'operation à échué</h3>
+                                </div>
+                            }
+                        />
+
+
+                    </div>
+                    {
+                        products.map((product)=>
+                            <div key={product.id}>
+                                <DBMProductDisplay updateDisplays={updateDiplays} product={product} />
+                            </div>
+                        )
+                    }
 
                 </div>
             </div>

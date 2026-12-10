@@ -5,7 +5,7 @@ import { CatalogItemDisplay } from '../components/CatalogItemDisplay';
 import { Link,  useParams } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import type { Product } from '../api/entities/Product';
-import { productsApi } from '../api/ProductsApi';
+import { productsRepository } from '../api/ProductsRepository';
 
 // interface ProductSheetProps {
 
@@ -25,7 +25,7 @@ export function ProductSheet() {
     console.log("id: "+pId );
 
     useEffect(()=>{
-        const result = productsApi.getProduct(pId);
+        const result = productsRepository.getProduct(pId);
         if (result !== undefined){
             
             result.then((_product)=>{

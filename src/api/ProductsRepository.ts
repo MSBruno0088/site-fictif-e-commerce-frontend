@@ -1,7 +1,7 @@
 import type { Product } from "./entities/Product";
 import { db } from "./database";
 
-class ProductsApi {
+class ProductsRepository {
 
     constructor() {
     }
@@ -10,9 +10,9 @@ class ProductsApi {
     public async createProduct(product: Product) {
 
         try {
+            
             await db.addData("products", product );
             console.log("product succesffully added");
-
         }
         catch (e) {
             console.error("faild to add product: "+product+" error: "+e);
@@ -68,4 +68,4 @@ class ProductsApi {
 }
 
 
-export const productsApi = new ProductsApi();
+export const productsRepository = new ProductsRepository();

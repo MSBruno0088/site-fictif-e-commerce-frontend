@@ -1,13 +1,13 @@
     
 import { Dropdown } from "../components/Dropdown"
-import { ModalAbstration } from "../components/ModalAbstraction"
+import { ModalAbstraction } from "../components/ModalAbstraction"
 import { ModalTrigger } from "../components/ModalTrigger"
 import { ImageContainer } from "../components/ImageContainer"
 import type { User } from "../api/entities/User"
 import { useEffect, useState } from "react"
-import { usersApi } from "../api/UsersApi"
+import { usersRepository } from "../api/UsersRepository"
 import type { Product } from "../api/entities/Product"
-import { productsApi } from "../api/ProductsApi"
+import { productsRepository } from "../api/ProductsRepository"
 
 interface TestsProps {
 }
@@ -18,7 +18,7 @@ export function Tests(_props: TestsProps) {
     const [products, setProducts] = useState<Product[]>([]);
     
     useEffect(()=>{
-        const result  = usersApi.getAllUsers();
+        const result  = usersRepository.getAllUsers();
         if (result !== undefined ) {
             result.then((users)=>{
                 if (users !== undefined)
@@ -31,7 +31,7 @@ export function Tests(_props: TestsProps) {
     }, []);
 
     useEffect(()=>{
-        const result = productsApi.getAllProducts();
+        const result = productsRepository.getAllProducts();
         if (result !== undefined) {
             result.then((products)=>{
                 if (products !== undefined){
@@ -101,7 +101,8 @@ export function Tests(_props: TestsProps) {
                 className="btn btn-secondary"
                 body={<>Modal abstraction</>}
             />
-            <ModalAbstration triggerId="myModal"
+            <ModalAbstraction triggerId="myModal"
+                
                 header={<>header</>}
                 body={<>body</>}
                 footer={<>

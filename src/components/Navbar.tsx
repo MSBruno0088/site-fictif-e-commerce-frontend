@@ -3,7 +3,7 @@ import './Navbar.css';
 import { Dropdown } from './Dropdown';
 import { Link, useNavigate } from 'react-router-dom';
 import type { User } from '../api/entities/User';
-import { ModalAbstration } from './ModalAbstraction';
+import { ModalAbstraction } from './ModalAbstraction';
 import { ModalTrigger } from './ModalTrigger';
 import { Profile } from '../pages/Profile';
 

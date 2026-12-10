@@ -7,7 +7,6 @@ interface ModalTriggerProps {
     body?:React.ReactNode
 
     OnClick?: React.MouseEventHandler<HTMLButtonElement> ,
-
 }
 
 export function ModalTrigger(_props: ModalTriggerProps) {

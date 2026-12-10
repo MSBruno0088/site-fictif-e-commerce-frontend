@@ -1,7 +1,7 @@
 import { db } from "./database";
 import type { User } from "./entities/User";
 
-class UsersApi {
+class UsersRepository {
 
     constructor() {
     }
@@ -83,4 +83,4 @@ class UsersApi {
     }
 }
 
-export const usersApi = new UsersApi();
+export const usersRepository = new UsersRepository();

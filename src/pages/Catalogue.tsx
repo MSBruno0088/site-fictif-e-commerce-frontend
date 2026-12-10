@@ -8,7 +8,7 @@ import { CatalogItemDisplay } from "../components/CatalogItemDisplay";
 import { Link } from "react-router-dom";
 import { FilterDisplay, FiltersList, FilterState } from "../helpers/Filters";
 import type { Product } from "../api/entities/Product";
-import { productsApi } from "../api/ProductsApi";
+import { productsRepository } from "../api/ProductsRepository";
 
 
 
@@ -37,7 +37,7 @@ export function Catalogue(_props: CatalogueProps): React.JSX.Element {
     const [products, setProducts] = useState<Product[]>([]);
 
     useEffect(()=>{
-        const result = productsApi.getAllProducts();
+        const result = productsRepository.getAllProducts();
         if (result !== undefined){
             result.then((_products)=>{
                 if (_products !== undefined){

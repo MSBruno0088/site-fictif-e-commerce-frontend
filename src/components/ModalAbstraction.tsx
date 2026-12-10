@@ -2,17 +2,18 @@ import type React from 'react'
 import './ModalAbstraction.css'
 import type { CSSProperties } from 'react'
 
-interface ModalAbstrationProps {
+interface ModalAbstractionProps {
     triggerId: string,
 
     header?: React.ReactNode,
     body?: React.ReactNode,
     footer?: React.ReactNode,
-
+    dataBsBackdrop?: string ; // "static"
+    dataBsKeyboard?: boolean ; // "false"
     size?: string,      // "small", undefined = "normal", "large" "extra-large"
 
 }
-export function ModalAbstration(_props :ModalAbstrationProps) {
+export function ModalAbstraction(_props :ModalAbstractionProps) {
     let modalSize = "";  // modal-lg || modal-sm 
 
     // modal size
@@ -25,11 +26,11 @@ export function ModalAbstration(_props :ModalAbstrationProps) {
     else if (_props.size == "extra-extra-large")
         modalSize = "modal-xxl"
 
-
+    
     return (
         <span>
-            <div className="modal fade" id={_props.triggerId} tabIndex={-1} 
-                aria-labelledby={_props.triggerId + "Label"} aria-hidden="true">
+            <div className="modal fade" id={_props.triggerId} tabIndex={-1} data-bs-backdrop={_props.dataBsBackdrop} 
+                aria-labelledby={_props.triggerId + "Label"} >
 
             <div className={"modal-dialog " + modalSize+ " modal-dialog-scrollable"}>
                 <div className="modal-content">
