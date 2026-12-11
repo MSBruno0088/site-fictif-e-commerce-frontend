@@ -13,6 +13,7 @@ import { DBMProductEditiingModal } from "../components/DBMProductEditiingModal";
 import { DBMProductDisplay } from "../components/DBMProductDisplay";
 import { DBMUserDisplay } from "../components/DBMUserDisplay";
 import { DBMProductAddingModal } from "../components/DBMProductAddingModal";
+import { DBMUserAddingModal } from "../components/DBMUserAddingModal";
 
 
 
@@ -80,11 +81,33 @@ export function DBManagement(_props: DBManagementProps) {
                 <div  className="vertical-container"> 
                     <h3>Comptes</h3>
 
+                    <div className="dbm-sup-actions">
+                        <ModalTrigger id={"add-user"}
+                            body={
+                                "Ajouter un utilisateur"
+                            }
+                        />
+
+                        <DBMUserAddingModal triggerId="add-user"
+                            updateDisplays={updateDiplays}
+                        />
+
+                    </div>
+
                     {
                         users.map((user)=>
-                            <div key={user.id}>
-                                <DBMUserDisplay user={user} />
-                            </div>
+                        {
+                            // console.log("user "+user.name+" is being displayed")
+                            return (
+                                <div key={user.id}>
+                                    <DBMUserDisplay user={user}
+                                        updateDisplays={updateDiplays}
+                                    />
+
+                                </div>
+                            )
+                        }
+                            
                         )
                     }
                     
@@ -95,7 +118,7 @@ export function DBManagement(_props: DBManagementProps) {
                 {/* products display */}
                 <div className="vertical-container">
                     <h3>Produits</h3>
-                    <div className="dbm-product-actions">
+                    <div className="dbm-sup-actions">
                         
                         <ModalTrigger id="add-product" 
                             body={"ajouter un produit"}
@@ -104,17 +127,9 @@ export function DBManagement(_props: DBManagementProps) {
                         <DBMProductAddingModal   triggerId="add-product"
                             updateDisplays={updateDiplays}
                         />
-                        <ModalAbstraction  triggerId="failed-to-add-product"
-                            
-                            body={
-                                <div style={{color: "red"}}>
-                                    <h3>L'operation à échué</h3>
-                                </div>
-                            }
-                        />
-
 
                     </div>
+                    
                     {
                         products.map((product)=>
                             <div key={product.id}>

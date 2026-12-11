@@ -24,7 +24,7 @@
 
 ### produit
 - nom
-- marque
+- marque    
 - prix
 
 ### product validation

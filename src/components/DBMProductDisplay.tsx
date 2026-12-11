@@ -5,16 +5,13 @@ import "../pages/DBManagement.css"
 import type { Product } from "../api/entities/Product";
 import { DBMProductEditiingModal } from "./DBMProductEditiingModal";
 import { ModalTrigger } from "./ModalTrigger";
-import { ModalAbstraction } from "./ModalAbstraction";
-import { usersRepository } from "../api/UsersRepository";
-import { productsRepository } from "../api/ProductsRepository";
+import { DMBProductDeleteModal } from "./DBMProductDeleteModal";
 
 
 
 interface DBMProductDisplay {
     product: Product;
     updateDisplays: ()=>void;
-
 }
 
 export function DBMProductDisplay(_props: DBMProductDisplay) {
@@ -29,7 +26,10 @@ export function DBMProductDisplay(_props: DBMProductDisplay) {
         return;
     }
 
-    const triggerId = _props.product.name + "-"+ _props.product.id
+    
+    // YEAH IT IS NECESSARY!!!! 
+    const modifyProductTriggerId = "modify-product-"+_props.product.name + "-"+ _props.product.id;
+    const deleteProductId = "delete-product-"+_props.product.name + "-"+ _props.product.id;
 
     return (
         <div className="dbm-item-display">
@@ -41,7 +41,7 @@ export function DBMProductDisplay(_props: DBMProductDisplay) {
                 <div>quantité: {_props.product.quantityAvailable} </div>
             </div>
             <div className="dbm-actions">
-                <ModalTrigger id={triggerId} 
+                <ModalTrigger id={modifyProductTriggerId} 
                     className="btn btn-primary"
                     body={
                         "modifier"
@@ -51,60 +51,18 @@ export function DBMProductDisplay(_props: DBMProductDisplay) {
                 <DBMProductEditiingModal 
                     updateDisplays={_props.updateDisplays} 
                     product={_props.product} 
-                    triggerId={_props.product.name + "-"+ _props.product.id}
+                    triggerId={modifyProductTriggerId}
                 />
 
-                <ModalTrigger id="remove"
+                <ModalTrigger id={deleteProductId}
                     className="btn btn-danger"
                     body={
                         "supprimer"
                     }
                 />
-
-                <ModalAbstraction triggerId="remove"
-                    header={
-                        <div>
-                            <h3>Supprimer un produit</h3>
-                        </div>
-                    }
-                    body={
-                        <div>
-                            <div>
-                                id: {_props.product.id}
-                            </div>
-                            <div>
-                                name: {_props.product.name}
-                            </div>
-                            Voulez-vous supprimer ce produit?
-                        </div>
-                    }
-                    footer={
-                        <div>
-                            <button className="btn btn-secondary"
-                                data-bs-dismiss="modal"
-                            >
-                                Fermer
-                            </button>
-
-                            <button className="btn btn-danger"
-                                data-bs-dismiss="modal"
-                                onClick={()=>{
-                                    if (_props.product.id !== undefined){
-                                        productsRepository.deleteProduct(_props.product.id);
-                                    }
-                                    else {
-                                        console.error("ERROR: PRODUCT HAS NOT BEEN DELETED");
-                                    }
-
-
-                                    if (_props.updateDisplays !== undefined)
-                                        _props.updateDisplays();
-                                }}
-                            >
-                                Supprimer   
-                            </button>
-                        </div>
-                    }
+                <DMBProductDeleteModal tridderId={deleteProductId}
+                    updateDisplays={_props.updateDisplays}
+                    product={_props.product}
                 />
 
             </div>

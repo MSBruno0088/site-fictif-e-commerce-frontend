@@ -10,7 +10,6 @@ class ProductsRepository {
     public async createProduct(product: Product) {
 
         try {
-            
             await db.addData("products", product );
             console.log("product succesffully added");
         }

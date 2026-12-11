@@ -73,11 +73,11 @@ export function DBMProductAddingModal(_props: DBMProductAddingModalProps) {
                             data-bs-dismiss="modal"
                             onClick={()=>{}}
                         >
-                            Close
+                            Fermer
                         </button>
 
                         <button className="btn btn-success"
-                            data-bs-dismiss="modal"
+                            // data-bs-dismiss="modal" 
 
                             onClick={()=>{
                                 

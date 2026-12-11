@@ -4,8 +4,7 @@ import { useEffect, useState } from "react";
 import type { Product } from "../api/entities/Product";
 import { ModalAbstraction } from "./ModalAbstraction";
 import { productsRepository } from "../api/ProductsRepository";
-import { useNavigate } from "react-router-dom";
-import { ModalTrigger } from "./ModalTrigger";
+// import { useNavigate } from "react-router-dom";
 
 interface DBMProductEditiingModalProps {
     product: Product;
@@ -23,14 +22,19 @@ export function DBMProductEditiingModal(_props: DBMProductEditiingModalProps) {
     const [status, setStatus] = useState<[string, string]>(["red",""])
     
 
-    const navigate = useNavigate();
-    useEffect(()=>{
+    // const navigate = useNavigate();
 
+    const setDefaultModalConfig = ()=> {
         setDisplaningName(_props.product.name);
         setDisplaningBrand(_props.product.brand);
         setDisplaningPrice(_props.product.price.toString());
         setDisplaningQuantity(_props.product.quantityAvailable.toString());
 
+    }
+
+    useEffect(()=>{
+
+        setDefaultModalConfig();
         
     }, []);
 
@@ -79,7 +83,9 @@ export function DBMProductEditiingModal(_props: DBMProductEditiingModalProps) {
                             
                             <button type="button" className="btn btn-secondary" 
                                 data-bs-dismiss="modal"
-                                onClick={()=>{}}
+                                onClick={()=>{
+                                    setDefaultModalConfig();
+                                }}
                             >
                                 Close
                             </button>
