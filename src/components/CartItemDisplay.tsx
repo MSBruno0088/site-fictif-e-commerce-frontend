@@ -5,8 +5,9 @@ import { useState } from "react";
 
 interface PanierItemDisplay {
     product: Product;
-    checked?: boolean;
-    checkedId?: number;
+    checked: boolean;
+    checkedIndex: number;
+    checkedOnChange: (checkedIndex: number, newValue: boolean)=>void;
 }
 
 export function PanierItemDisplay(_props: PanierItemDisplay) {
@@ -22,12 +23,9 @@ export function PanierItemDisplay(_props: PanierItemDisplay) {
             <input type="checkbox" className="form-class-input" id={"check"+id} style={{fontSize: "1.6em"}} 
                 checked={_props.checked}  
                 onChange={(e)=>{
-                    // if (e.target.checked === true) {
-                    //     _props.setChecked(_props.checkedId, true);
-                    // }
-                    // if (e.target.checked === false) {
-                    //     _props.setChecked(_props.checkedId, false);
-                    // }
+
+                    _props.checkedOnChange(_props.checkedIndex, e.target.checked);
+                    console.log(_props.product.name+"'s"+" new value: "+e.target.checked);
                 }}
             />
             

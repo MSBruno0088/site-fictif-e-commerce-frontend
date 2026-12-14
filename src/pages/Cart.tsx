@@ -18,20 +18,32 @@ export function Cart( _props :CartProps) {
 
     // products at users cart
     const [products, setProducts] = useState<Product[]>([]);
+    const [checkedProductsState, setCheckedProductsState] = useState<boolean[]>([]);
 
+    const handleCheckedOnChange = (checkedIndex: number, newValue: boolean)=>{
+        var temp = [...checkedProductsState];
 
+        temp.map((_value, _index)=>{
+            if (checkedIndex === _index) {
+                _value = newValue;
+            }
+        });
+
+        setCheckedProductsState(temp);
+    }
 
     function loadCartProducts() {
         console.log("products: "+products);
+        
+        if (_props.currentUser === undefined) {
+            console.error("ERROR: current user is not valid");
+            return;
+        }
 
         productsRepository.getAllProducts().then((_products)=>{
             
             if (_products === undefined) {
                 console.error("ERROR: failed to query products");
-                return;
-            }
-            if (_props.currentUser === undefined) {
-                console.error("ERROR: current user is not valid");
                 return;
             }
             
@@ -40,11 +52,10 @@ export function Cart( _props :CartProps) {
             _products.map((_product)=>{
                 if (_product === undefined || _props.currentUser === undefined)
                     return;
+
                 _props.currentUser.cart.map((cartProductId)=>{
-                    if (_product.id !== cartProductId) {
-
+                    if (_product.id === cartProductId) {
                         temp.push(_product);
-
                     }
                 })
             });
@@ -53,7 +64,7 @@ export function Cart( _props :CartProps) {
         })
         console.log("cart inittialized!");
     }
-    console.log("length: "+products.length);
+    // console.log("length: "+products.length);
 
     useEffect(()=>{
         loadCartProducts();
@@ -68,7 +79,9 @@ export function Cart( _props :CartProps) {
                 <div className="form-check">
                     <input className="form-check-input" type="checkbox" value="" id="selectAll"
                         onChange={(e)=>{
-                            
+                            let temp = checkedProductsState.map(()=> e.target.checked)
+                            setCheckedProductsState(temp);
+                            console.log(temp);
                         }}
                     />
                     <label className="form-check-label" htmlFor="selectAll">
@@ -91,9 +104,11 @@ export function Cart( _props :CartProps) {
                 {
                     products.map((product, index)=> {
                         return (
-                            <PanierItemDisplay
+                            <PanierItemDisplay key={"cart-display-key-"+product.name+"-"+product.id}
                                 product={product} 
-                                checkedId={index} 
+                                checked={checkedProductsState[index]}
+                                checkedIndex={index} 
+                                checkedOnChange={handleCheckedOnChange}
                             />
                         )
                     })

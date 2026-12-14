@@ -29,21 +29,17 @@ export function ProductSheet(_props: ProductSheetProps) {
         console.log("id: "+pId );
 
         const result = productsRepository.getProduct(pId);
-        if (result !== undefined){
             
-            result.then((_product)=>{
-                if (_product !== undefined){
-                    setProduct(_product);
-                    console.log("product found!");
-                }
-                else {
-                    console.log("product is undefined");
-                }
-            })
-        }
-        else {
-            console.log("result of request product by id is undefined");
-        }
+        result.then((_product)=>{
+            if (_product !== undefined){
+                setProduct(_product);
+                console.log("product found!");
+            }
+            else {
+                console.log("product is undefined");
+            }
+        })
+    
 
     },[]);
 
@@ -51,10 +47,10 @@ export function ProductSheet(_props: ProductSheetProps) {
     // examples
     let categories = ["Homme", "Femmme", "Jeunes", "Enfants"];
     let couleurs = ["rouge", "bleu", "jaune", "violet"];
-    let tailes = ["XS", "S", "M", "L", "XL",]
+    let tailes = ["XS", "S", "M", "L", "XL"]
     
-    // produits du meme fourniseur par exemple 
-    const produits: Array<number> = Array<number>(1,2,3);
+    
+    
 
     return (
         <div className='ProductSheet'>
@@ -133,7 +129,7 @@ export function ProductSheet(_props: ProductSheetProps) {
 
             <h3>Produits que vous pouriez aimer</h3>
             <span style={{display: "flex"}} >
-
+{/* 
                 {
                     produits.map((_num, index) =>
                         
@@ -147,7 +143,7 @@ export function ProductSheet(_props: ProductSheetProps) {
                             
                         </Link>
                     )
-                }
+                } */}
             </span>
 
         </div>
