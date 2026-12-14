@@ -11,16 +11,16 @@ import { productsRepository } from './api/ProductsRepository.ts';
 // USERS
 
 // usersRepository.createUser(
-//     {name: "kakashi", email: "kakashi@konoha.com", password: "kakashi", role: "manager"}
+//     {name: "kakashi", email: "kakashi@konoha.com", password: "kakashi", role: "manager", cart: []}
 // );
 // usersRepository.createUser(
-//     {name: "naruto", email: "naruto@konoha.com", password: "naruto", role: "client"}
+//     {name: "naruto", email: "naruto@konoha.com", password: "naruto", role: "client", cart: []}
 // );
 // usersRepository.createUser(
-//     {name: "sasuke", email: "sasuke@konoha.com", password: "sasuke", role: "client"}
+//     {name: "sasuke", email: "sasuke@konoha.com", password: "sasuke", role: "client", cart: []}
 // );
 // usersRepository.createUser(
-//     {name: "sakura", email: "sakura@konoha.com", password: "sakura", role: "client"}
+//     {name: "sakura", email: "sakura@konoha.com", password: "sakura", role: "client", cart: []}
 // );
 
 

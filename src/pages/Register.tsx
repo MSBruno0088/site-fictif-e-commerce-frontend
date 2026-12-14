@@ -124,7 +124,7 @@ export function Register(_props: RegisterProps) {
                         }
 
                         usersRepository.createUser(
-                            {name: name, email: email,password: password, role: "client"}
+                            {name: name, email: email,password: password, role: "client", cart: []}
                         );
 
                         navigate("/");

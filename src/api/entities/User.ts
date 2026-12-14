@@ -7,6 +7,8 @@ export interface User {
     email: string,
     password: string,
     role: string,       // "none" ,"client", "manager"
+
+    cart: number[];     // a list of productIds
 }
 
 /*

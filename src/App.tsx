@@ -61,8 +61,8 @@ function App() {
 
             <Route path="/catalogue" element={<Catalogue />} />
             
-            <Route path="/product-sheet/:productId" element={<ProductSheet/>}/>
-            <Route path='/panier' element={<Cart />}/>
+            <Route path="/product-sheet/:productId" element={<ProductSheet currentUser={currentUser}/>}/>
+            <Route path='/panier' element={<Cart currentUser={currentUser} />}/>
             <Route path="/commande" element={<Commande/>}/>
             <Route path="/confirmation" element={<Confirmation/>}/>
             <Route path="/login" element={<Login setCurrentUser={setCurrentUser}/>}/>

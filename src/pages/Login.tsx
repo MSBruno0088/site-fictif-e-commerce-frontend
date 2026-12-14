@@ -33,7 +33,7 @@ export function Login(_props:LoginProps) {
                 <label>Mot de passe</label>
                 <input id="password-input" type={passwordInputType} placeholder="**********" size={40} maxLength={40}/>
 
-                                
+                
                 <div className='form-check'>               
                     <input className="form-check-input" onChange={togglePasswordInputType} type="checkbox" value="" id="checkDefault"/>
                     <label className="form-check-label" htmlFor="checkDefault">afficher le mot de passe</label>
@@ -60,7 +60,7 @@ export function Login(_props:LoginProps) {
                         usersRepository.login(email, password).then((user)=>{
                             
                             if (user !== undefined) {
-                                                        
+                                
                                 _props.setCurrentUser(user);
                                 console.log("you are logged in");
                                 console.log("name: "+user.name+" id: "+user.id);
@@ -79,7 +79,7 @@ export function Login(_props:LoginProps) {
 
                             
 
-                        
+                    
                     }}>Me connecter</button>
                 </div>
             </div>

@@ -175,7 +175,6 @@ export function DBMUserEditingModal(_props: DBMUserEditingModalProps) {
                                     return;
                                 }
                                 
-                                let newUser = {name: userName, email: userEmail, password: userPassword, role: userRole};
                                 
                                 if (_props.user.id != undefined) {
                                     usersRepository.getUser(_props.user.id).then((_user)=>{
@@ -184,7 +183,15 @@ export function DBMUserEditingModal(_props: DBMUserEditingModalProps) {
                                         }
                                     })
                                 }
-                                usersRepository.updateUser(newUser);                                
+                                
+                                let newUser = {..._props.user};
+                                newUser.name = userName;
+                                newUser.email = userEmail;
+                                newUser.password = userPassword;
+                                newUser.role = userRole;
+                                
+
+                                usersRepository.updateUser(newUser);
 
 
                                 if (_props.updateDisplays !== undefined)

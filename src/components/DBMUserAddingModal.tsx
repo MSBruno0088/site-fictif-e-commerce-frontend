@@ -4,6 +4,7 @@ import "../pages/DBManagement.css"
 
 import { ModalAbstraction } from "./ModalAbstraction";
 import { usersRepository } from "../api/UsersRepository";
+import { Cart } from "../pages/Cart";
 
 
 
@@ -25,15 +26,22 @@ export function DBMUserAddingModal(_props: DBMUserAddingModalProps) {
     const [radClient, setRadClient] = useState<boolean>();
     const [radManager, setRadManager] = useState<boolean>();
 
+
     const [status, setStatus] = useState<[string, string]>(["red",""])
 
 
-    useEffect(()=> {
+    const setDefaultConfig = ()=>{
         setUserName("");
         setUserEmail("");
         setUserPassword("");
         setUserRole("");
 
+        setRadClient(false);
+        setRadManager(false);
+    } 
+
+    useEffect(()=> {
+        setDefaultConfig();
     }, [])
 
     return (
@@ -158,8 +166,25 @@ export function DBMUserAddingModal(_props: DBMUserAddingModalProps) {
                                     setStatus(["red", "le role du client n'est pas valide"]);
                                     return;
                                 }
+
+                                let emailAlrearyExists = false;
+
+                                usersRepository.getAllUsers().then((_users)=>{
+                                    if (_users !== undefined){
+                                        _users.map((_user)=>{
+                                            if (userEmail === _user.email){
+                                                emailAlrearyExists = true;
+                                            }            
+                                        })
+                                    }
+                                });
+
+                                if (emailAlrearyExists) {
+                                    setStatus(["red", "cet addresse email est déjà utilisé"]);
+                                    return;
+                                }
                                 
-                                let newUser = {name: userName, email: userEmail, password: userPassword, role: userRole};
+                                let newUser = {name: userName, email: userEmail, password: userPassword, role: userRole, cart: []};
                                 
                                 // add user
                                 usersRepository.createUser(newUser);
@@ -170,6 +195,7 @@ export function DBMUserAddingModal(_props: DBMUserAddingModalProps) {
                                     _props.updateDisplays();
                                 
                                 setStatus(["green","produit créé"]);
+                                setDefaultConfig();
                  
                             }}
                         >

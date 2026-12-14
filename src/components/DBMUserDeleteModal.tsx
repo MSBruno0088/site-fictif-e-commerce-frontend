@@ -32,7 +32,7 @@ export function DBMUserDeleteModal(_props: DBMUserDeleteModalProps ) {
                     </div>
                 }
                 footer={
-                    <div>
+                    <div style={{display: "flex",gap: "1em"}}>
                         <button className="btn btn-secondary"
                             data-bs-dismiss="modal"
                         >

@@ -6,14 +6,16 @@ import { Link,  useParams } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import type { Product } from '../api/entities/Product';
 import { productsRepository } from '../api/ProductsRepository';
+import type { User } from '../api/entities/User';
+import { usersRepository } from '../api/UsersRepository';
 
-// interface ProductSheetProps {
-
-// }
+interface ProductSheetProps {
+    currentUser: User | undefined;
+}
 
 // https://fireship.dev/react-router-url-parameters
 
-export function ProductSheet() {
+export function ProductSheet(_props: ProductSheetProps) {
 
     const [product, setProduct] = useState<Product | undefined>();
 
@@ -22,9 +24,10 @@ export function ProductSheet() {
     // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/Number
     const pId = productId !== undefined ? Number(productId) : 0;    
     
-    console.log("id: "+pId );
 
     useEffect(()=>{
+        console.log("id: "+pId );
+
         const result = productsRepository.getProduct(pId);
         if (result !== undefined){
             
@@ -59,7 +62,6 @@ export function ProductSheet() {
             <div className='fiche'>
             <ImageContainer alt='abcd' maxHeight="20em" maxWidth='20em' src="/assets/catalogue/pantalon.jpg"/>
             
-            
                 <span className='fiche-infos'>
                     <p>Nom: {product?.name} </p>
                     <p>Fourniseur: {product?.brand} </p>
@@ -78,12 +80,52 @@ export function ProductSheet() {
                     </p>
 
                     <p>Discription: Lorem, ipsum dolor sit amet consectetur adipisicing elit. Corporis, ab repellendus, ea quaerat id laboriosam fugiat eos autem placeat, illo nemo. Unde praesentium repellat nesciunt autem ut et corrupti quasi?</p>
-                    
 
                     <p style={{fontSize:"1.6em"}}>Prix: {product?.price} </p>
 
                     <div>
-                        <button onClick={()=>{}} style={{justifyContent: "end"}} className='btn btn-danger'>Ajouter au panier</button>
+                        <button  style={{justifyContent: "end"}} className='btn btn-danger'
+                            onClick={()=>{
+
+                                
+                                if (product === undefined){
+                                    console.error("ERROR: product is undefined what the hell!!!")
+                                    return;
+                                }
+                                if (_props.currentUser === undefined) {
+                                    console.error("ERROR: user is undefined what the fuck!!!!");
+                                    return;
+                                }
+                                if (_props.currentUser.cart === undefined) {
+                                    console.error("ERROR: user cart is undefined what the hack!!!!");
+                                    return;
+                                }
+                                
+
+                                let productAlreadyExists = false;
+                                _props.currentUser.cart.map((cartProductId)=> {
+                                    
+                                    if (cartProductId === undefined) return;
+
+                                    if (cartProductId === product?.id) {
+                                        productAlreadyExists = true;
+                                    }
+                                });
+
+                                if (!productAlreadyExists && product.id !== undefined) {
+                                    
+                                    _props.currentUser.cart.push(product.id);
+                                    console.log("product added! id: "+product.id);
+                                }
+                                else {
+                                    console.log("product already exists");
+                                }
+                                usersRepository.updateUser(_props.currentUser);
+                                
+                            }}
+                        >
+                            Ajouter au panier
+                        </button>
                     </div>
             
                 </span>
@@ -107,7 +149,6 @@ export function ProductSheet() {
                     )
                 }
             </span>
-                
 
         </div>
     ) 
