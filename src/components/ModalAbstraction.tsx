@@ -1,6 +1,7 @@
 import type React from 'react'
 import './ModalAbstraction.css'
 import type { CSSProperties } from 'react'
+import { createPortal } from 'react-dom';
 
 interface ModalAbstractionProps {
     triggerId: string,
@@ -26,9 +27,8 @@ export function ModalAbstraction(_props :ModalAbstractionProps) {
     else if (_props.size == "extra-extra-large")
         modalSize = "modal-xxl"
 
-    
+    // #gpt "createPortal"
     return (
-        <span>
             <div className="modal fade" id={_props.triggerId} tabIndex={-1} data-bs-backdrop={_props.dataBsBackdrop} 
                 aria-labelledby={_props.triggerId + "Label"} >
 
@@ -56,6 +56,5 @@ export function ModalAbstraction(_props :ModalAbstractionProps) {
             </div>
             </div>
 
-        </span>
     )
 }

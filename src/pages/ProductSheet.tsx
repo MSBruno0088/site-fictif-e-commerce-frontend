@@ -8,6 +8,8 @@ import type { Product } from '../api/entities/Product';
 import { productsRepository } from '../api/ProductsRepository';
 import type { User } from '../api/entities/User';
 import { usersRepository } from '../api/UsersRepository';
+import { ModalTrigger } from '../components/ModalTrigger';
+import { ModalAbstraction } from '../components/ModalAbstraction';
 
 interface ProductSheetProps {
     currentUser: User | undefined;
@@ -18,11 +20,12 @@ interface ProductSheetProps {
 export function ProductSheet(_props: ProductSheetProps) {
 
     const [product, setProduct] = useState<Product | undefined>();
+    const [modalMessage, setModalMessage] = useState<string>("");
 
     const { productId } = useParams();
-    
+
     // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/Number
-    const pId = productId !== undefined ? Number(productId) : 0;    
+    const pId = productId !== undefined ? Number(productId) : 0;
     
 
     useEffect(()=>{
@@ -39,8 +42,8 @@ export function ProductSheet(_props: ProductSheetProps) {
                 console.log("product is undefined");
             }
         })
-    
 
+        
     },[]);
 
 
@@ -79,9 +82,15 @@ export function ProductSheet(_props: ProductSheetProps) {
 
                     <p style={{fontSize:"1.6em"}}>Prix: {product?.price} </p>
 
-                    <div>
-                        <button  style={{justifyContent: "end"}} className='btn btn-danger'
+                    <div className='fiche-info add-to-cart-button'>
+                        <ModalTrigger id='add-to-cart'
+                            className='btn btn-danger'
+                            
                             onClick={()=>{
+
+                                // setTimeout(()=>{
+                                //     setModalMessage("");
+                                // },1500);
 
                                 
                                 if (product === undefined){
@@ -90,6 +99,7 @@ export function ProductSheet(_props: ProductSheetProps) {
                                 }
                                 if (_props.currentUser === undefined) {
                                     console.error("ERROR: user is undefined what the fuck!!!!");
+                                    setModalMessage("utilisateur est invalide");
                                     return;
                                 }
                                 if (_props.currentUser.cart === undefined) {
@@ -112,16 +122,38 @@ export function ProductSheet(_props: ProductSheetProps) {
                                     
                                     _props.currentUser.cart.push(product.id);
                                     console.log("product added! id: "+product.id);
+                                    setModalMessage("produit ajouté");
                                 }
                                 else {
                                     console.log("product already exists");
+                                    setModalMessage("ce produit a été déjà rajouté à votre panier");
                                 }
                                 usersRepository.updateUser(_props.currentUser);
                                 
                             }}
-                        >
-                            Ajouter au panier
-                        </button>
+
+                            body={
+                                "Ajouter au panier"
+                            } 
+                        />
+
+                        <ModalAbstraction triggerId='add-to-cart'
+                            header={
+                                <div></div>
+                            }
+                            body={
+                                <div>
+                                    <p>{modalMessage}</p>
+                                </div>
+                            }
+                            footer={
+                                <div>
+                                    
+                                    <button type="button" className="btn btn-secondary" 
+                                    data-bs-dismiss="modal">Fermer</button>
+                                </div>
+                            }
+                        />
                     </div>
             
                 </span>

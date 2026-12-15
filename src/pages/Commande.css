@@ -27,7 +27,8 @@
 .user-data {
 
 }
-.user-data p {
+.user-data label {
+    font-size: 1.2em;
 
 }
 

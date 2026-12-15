@@ -26,18 +26,53 @@ import { productsRepository } from './api/ProductsRepository.ts';
 
 // PRODUCTS
 
-
 // productsRepository.createProduct(
-//     {name: "Pantalon", brand: "zara", price: 12.99, quantityAvailable: 2}
-// );
-// productsRepository.createProduct(
-//     {name: "Chamise", brand: "zara", price: 8.99, quantityAvailable: 5}
-// );
-// productsRepository.createProduct(
-//     {name: "T-shirt", brand: "zara", price: 4.99, quantityAvailable: 10}
+//     {name: "Jean", brand: "zara", price: 19.99, quantityAvailable: 8}
 // );
 
+// productsRepository.createProduct(
+//     {name: "Pull", brand: "zara", price: 24.99, quantityAvailable: 5}
+// );
 
+// productsRepository.createProduct(
+//     {name: "Veste", brand: "zara", price: 39.99, quantityAvailable: 3}
+// );
+
+// productsRepository.createProduct(
+//     {name: "Robe", brand: "zara", price: 29.99, quantityAvailable: 6}
+// );
+
+// productsRepository.createProduct(
+//     {name: "Chemise", brand: "zara", price: 17.99, quantityAvailable: 4}
+// );
+
+// productsRepository.createProduct(
+//     {name: "Short", brand: "zara", price: 14.99, quantityAvailable: 7}
+// );
+
+// productsRepository.createProduct(
+//     {name: "Sweat", brand: "zara", price: 22.99, quantityAvailable: 5}
+// );
+
+// productsRepository.createProduct(
+//     {name: "Manteau", brand: "zara", price: 59.99, quantityAvailable: 2}
+// );
+
+// productsRepository.createProduct(
+//     {name: "Jupe", brand: "zara", price: 21.99, quantityAvailable: 6}
+// );
+
+// productsRepository.createProduct(
+//     {name: "Débardeur", brand: "zara", price: 6.99, quantityAvailable: 12}
+// );
+
+// productsRepository.createProduct(
+//     {name: "Hoodie", brand: "Nike", price: 34.99, quantityAvailable: 4}
+// );
+
+// productsRepository.createProduct(
+//     {name: "Jogging", brand: "Adidas", price: 39.99, quantityAvailable: 6}
+// );
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

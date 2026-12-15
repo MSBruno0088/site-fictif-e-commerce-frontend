@@ -6,7 +6,7 @@ interface ModalTriggerProps {
     style?: CSSProperties, // overrides the class
     body?:React.ReactNode
 
-    OnClick?: React.MouseEventHandler<HTMLButtonElement> ,
+    onClick?: React.MouseEventHandler<HTMLButtonElement> ,
 }
 
 export function ModalTrigger(_props: ModalTriggerProps) {
@@ -28,7 +28,7 @@ export function ModalTrigger(_props: ModalTriggerProps) {
     return (// TODO
         
         <button type="button" style={_props.style} className={buttonClass} 
-            data-bs-toggle="modal" data-bs-target={"#" + _props.id} onClick={_props.OnClick}>
+            data-bs-toggle="modal" data-bs-target={"#" + _props.id} onClick={_props.onClick}>
         {_props.body}
         </button>
     )

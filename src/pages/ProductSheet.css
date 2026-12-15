@@ -14,10 +14,10 @@
 .fiche-infos {
     width: 100%;
 }
-.fiche-infos  div{
-    display: grid;
-    justify-items: end;
-
+/* NEVER "fiche-info div{...}" */
+.fiche-infos  .add-to-cart-button{
+    display: flex;
+    justify-content: end;
 
 }
 .fiche-infos p{

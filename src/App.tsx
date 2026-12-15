@@ -35,8 +35,12 @@ import { DBManagement } from './pages/DBManagement';
 function App() {
 
   const [currentUser, setCurrentUser] = useState<User | undefined>(undefined);
+  const [productsToOrderIdList, setProductsToOrder] = useState<number[]>();
   
-  
+  function handleSetProductsToOrder(list: number[]) {
+    setProductsToOrder(list);
+  }
+
   const handleSetCurrentUser = (user: User | undefined)=>{
     setCurrentUser(user);
   }
@@ -62,9 +66,10 @@ function App() {
             <Route path="/catalogue" element={<Catalogue />} />
             
             <Route path="/product-sheet/:productId" element={<ProductSheet currentUser={currentUser}/>}/>
-            <Route path='/panier' element={<Cart currentUser={currentUser} />}/>
-            <Route path="/commande" element={<Commande/>}/>
+            <Route path='/panier' element={<Cart currentUser={currentUser} setProductsToOrder={handleSetProductsToOrder} />}/>
+            <Route path="/commande" element={<Commande currentUser={currentUser} productIdList={productsToOrderIdList}/>}/>
             <Route path="/confirmation" element={<Confirmation/>}/>
+            <Route path="/confirmation/:totalPrice" element={<Confirmation/>}/>
             <Route path="/login" element={<Login setCurrentUser={setCurrentUser}/>}/>
             <Route path="/register" element={<Register/>}/>
             <Route path="/verification-code" element={<Verification/>}/>

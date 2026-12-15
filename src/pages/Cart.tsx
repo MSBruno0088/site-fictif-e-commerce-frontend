@@ -1,15 +1,16 @@
 import './Cart.css'
 
 import { PanierItemDisplay } from '../components/CartItemDisplay'
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import type { User } from '../api/entities/User';
 import type { Product } from '../api/entities/Product';
 import { productsRepository } from '../api/ProductsRepository';
+import { usersRepository } from '../api/UsersRepository';
 
 interface CartProps {
     currentUser: User | undefined;
-
+    setProductsToOrder: (list: number[])=>void;
 }
 
 export function Cart( _props :CartProps) {
@@ -20,15 +21,11 @@ export function Cart( _props :CartProps) {
     const [products, setProducts] = useState<Product[]>([]);
     const [checkedProductsState, setCheckedProductsState] = useState<boolean[]>([]);
 
+    const navigate = useNavigate();
+
     const handleCheckedOnChange = (checkedIndex: number, newValue: boolean)=>{
         var temp = [...checkedProductsState];
-
-        temp.map((_value, _index)=>{
-            if (checkedIndex === _index) {
-                _value = newValue;
-            }
-        });
-
+        temp[checkedIndex] = newValue;
         setCheckedProductsState(temp);
     }
 
@@ -43,40 +40,64 @@ export function Cart( _props :CartProps) {
         productsRepository.getAllProducts().then((_products)=>{
             
             if (_products === undefined) {
-                console.error("ERROR: failed to query products");
+                console.error("ERROR: failed to get products");
                 return;
             }
             
             let temp: Product[] = [];
             
             _products.map((_product)=>{
-                if (_product === undefined || _props.currentUser === undefined)
+                if (_props.currentUser === undefined)
                     return;
 
                 _props.currentUser.cart.map((cartProductId)=>{
                     if (_product.id === cartProductId) {
                         temp.push(_product);
                     }
-                })
+                });
             });
+
+            // initialise
+            setCheckedProductsState(
+                temp.map(()=>false)
+            );
 
             setProducts(temp);
         })
         console.log("cart inittialized!");
     }
-    // console.log("length: "+products.length);
 
+    function calculatePrice() {
+        let price = 0;
+        
+        checkedProductsState.map((_value, _index)=>{
+            if (_value === true) {
+                price += products[_index].price;
+            }
+        })
+
+        setTotalPrice(price);
+    }
+
+    // runs once
     useEffect(()=>{
         loadCartProducts();
+
     },[]);
 
-    
+    // runs infinitly
+    useEffect(()=>{
+        calculatePrice();
+
+    });
+
     return (
         <span className="Panier">
             <h2>Mon Panier</h2>
             <div className='panier-items-control'>
             
                 <div className="form-check">
+                    {/* SELECT ALL BUTTON */}
                     <input className="form-check-input" type="checkbox" value="" id="selectAll"
                         onChange={(e)=>{
                             let temp = checkedProductsState.map(()=> e.target.checked)
@@ -90,12 +111,56 @@ export function Cart( _props :CartProps) {
                 </div>
             
                 <div className='delete-option'>
-                    <button className='btn btn-danger'>Delete</button>
+                    {/* DELTE BUTTON */}
+                    <button className='btn btn-danger'
+                        onClick={()=>{
+                            if (_props.currentUser === undefined) {
+                                console.log("user is undefined, nothing has been deleted");
+                                return;
+                            }
+                            
+                            let tempCart = [..._props.currentUser.cart]
+                            
+                            checkedProductsState.map((_value, _index)=>{
+                                if (_value === true && _props.currentUser !== undefined) {
+                                    tempCart.splice(_index, 1);
+                                    
+                                    
+                                } 
+                            })
+                            _props.currentUser.cart = tempCart;
+
+                            usersRepository.updateUser(_props.currentUser);
+                            
+                            // reload the products
+                            loadCartProducts();
+
+                        }}
+                    >
+                        Delete
+                    </button>
                 </div>
 
-                <p>Total: {totalPrice}</p>
+                <p>Total: {totalPrice.toFixed(2)}</p>
+                
+                {/* COMMAND BUTTON */}
                 <Link to="/commande">
-                    <button id='commande-button' className='btn btn-primary'>Commander</button>
+                    <button id='commande-button' className='btn btn-primary'
+                        onClick={()=>{
+                            let productsToOrder: number[] = [];
+                            checkedProductsState.map((_value, _index)=>{
+                                if (_value === true) {
+                                    if (products !== undefined)
+                                        productsToOrder.push(products[_index].id!);
+                                }
+                            })
+
+                            _props.setProductsToOrder(productsToOrder);
+                        }}
+                    >
+                    
+                        Commander
+                    </button>
                 </Link>
             </div>
 

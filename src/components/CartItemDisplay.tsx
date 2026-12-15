@@ -1,7 +1,6 @@
 import { ImageContainer } from "./ImageContainer"
 import "./CartItemDisplay.css"
 import type { Product } from "../api/entities/Product"
-import { useState } from "react";
 
 interface PanierItemDisplay {
     product: Product;
@@ -11,8 +10,6 @@ interface PanierItemDisplay {
 }
 
 export function PanierItemDisplay(_props: PanierItemDisplay) {
-
-    const [checked, setChecked] = useState<boolean>(false);
 
     let id = "cart-display-"+_props.product.name+"-"+_props.product.id;
 

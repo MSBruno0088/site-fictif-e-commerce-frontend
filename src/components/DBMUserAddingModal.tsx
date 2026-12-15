@@ -1,4 +1,4 @@
-// all DBM components share the same css file
+                                                                                                    // all DBM components share the same css file
 import { useEffect, useState } from "react";
 import "../pages/DBManagement.css"
 

@@ -18,8 +18,8 @@ export function DBMUserDisplay(_props: DBMUserDisplayProps) {
     
     
     // YEAH IT IS NECESSARY!!!! 
-    const modifyUserTriggerId = "modify-user-"+_props.user.name + "-" + _props.user.id;
-    const deleteUserId = "delete-user-"+_props.user.name + "-" + _props.user.id;
+    const modifyUserTriggerId = "modify-user-"+ "-" + _props.user.id;
+    const deleteUserId = "delete-user-"+ "-" + _props.user.id;
     
     return (
         <div className="dbm-item-display">

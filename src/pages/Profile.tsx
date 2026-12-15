@@ -22,7 +22,7 @@ export function Profile(_props: ProfileProps) {
                 <button className='btn btn-outline-danger'
                     onClick={()=>{
                         _props.setCurrentUser(undefined);
-                        navigate(-1);
+                        navigate("/login");
                     }}    
                 >
                     Déconnecter

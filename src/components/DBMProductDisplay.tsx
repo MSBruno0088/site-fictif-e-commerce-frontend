@@ -28,8 +28,8 @@ export function DBMProductDisplay(_props: DBMProductDisplay) {
 
     
     // YEAH IT IS NECESSARY!!!! 
-    const modifyProductTriggerId = "modify-product-"+_props.product.name + "-"+ _props.product.id;
-    const deleteProductId = "delete-product-"+_props.product.name + "-"+ _props.product.id;
+    const modifyProductTriggerId = "modify-product-"+ "-"+ _props.product.id;
+    const deleteProductId = "delete-product-"+"-"+ _props.product.id;
 
     return (
         <div className="dbm-item-display">
