@@ -1,12 +1,10 @@
 import React, { useEffect, useState } from "react"
 
 import "./Catalogue.css"
+import "../components/CategorySelectArea.css"
 
-
-import { Dropdown } from "../components/Dropdown"
 import { CatalogItemDisplay } from "../components/CatalogItemDisplay";
-import { Link } from "react-router-dom";
-import { FilterDisplay, FiltersList, FilterState } from "../helpers/Filters";
+import { Link, useLocation } from "react-router-dom";
 import type { Product } from "../api/entities/Product";
 import { productsRepository } from "../api/ProductsRepository";
 
@@ -36,26 +34,36 @@ export function Catalogue(_props: CatalogueProps): React.JSX.Element {
 
     const [products, setProducts] = useState<Product[]>([]);
 
+
+    // https://medium.com/@alexanie_/https-ocxigin-hashnode-dev-uselocation-hook-in-react-router-758a0a711308
+    // makes this effect to run when the "location" changes
+    const location = useLocation();
     useEffect(()=>{
-        const result = productsRepository.getAllProducts();
-        if (result !== undefined){
-            result.then((_products)=>{
-                if (_products !== undefined){
-                    setProducts(_products);
+        productsRepository.getAllProducts().then((_products)=>{
+            if (_products === undefined)
+                return;
+
+            let temp: Product[] = [];
+            _products.forEach((_product)=>{
+                if (_product.quantityAvailable > 0) {
+                    temp.push(_product);
                 }
             })
-        }
-    },[]);
+
+            setProducts(temp);
+        })
+    },[location]);
 
     // const produits: Array<number> = Array<number>(1,2,3,4,5);
     
-    const categories: string[] = ["Homme", "Femme", "Enfants", "Jeunes"]; 
-    const types = ["Haut", "Bas", "Ensemble", "Sur-vetements", "Accessoire et autres"];
+    // const categories: string[] = ["Homme", "Femme", "Enfants", "Jeunes"]; 
+    // const types = ["Haut", "Bas", "Ensemble", "Sur-vetements", "Accessoire et autres"];
 
     return (
         <div style={{padding: "1em"}}>
+            <h2>Catalogue</h2>
             <div className="filters-container">
-                <Dropdown className="btn btn-secondary" name="Catégorie" autoclose="outside"
+                {/* <Dropdown className="btn btn-secondary" name="Catégorie" autoclose="outside"
                     toggle={true}
                     elements={
                         [...FiltersList(categories, "category")]
@@ -68,7 +76,6 @@ export function Catalogue(_props: CatalogueProps): React.JSX.Element {
                         <div>
                             <label style={{margin: "1em"}}>Min</label>
                             <input type="text" size={3} maxLength={3}/>
-                            {/* <hr /> */}
                             
                             <label style={{margin: "1em"}}>Max</label>
                             <input type="text" size={5} maxLength={5}/>
@@ -123,9 +130,9 @@ export function Catalogue(_props: CatalogueProps): React.JSX.Element {
                         // FilterOption("G", "Taile"),
                         // FilterOption("XG", "Taile"),
                     ]}
-                />
+                /> */}
 
-                <button type="button" className="btn btn-primary">Filtrer</button>
+                {/* <button type="button" className="btn btn-primary">Filtrer</button> */}
             </div>
 
             <div className="items-display">

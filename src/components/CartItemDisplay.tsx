@@ -32,11 +32,12 @@ export function PanierItemDisplay(_props: PanierItemDisplay) {
             />
         
             <div className="panier-item-discription" id={"discription"+id}>
-                <p>Nom: {_props.product.name+ "-"+_props.product.id}</p>
-                <p>Fourniseur: {_props.product.brand}</p>
-                <p>Couleur: {}</p>
-                <p>Taile: {}</p>
-                <p>Quantité: {}</p>
+                {/* <p>id: {_props.product.id}</p> */}
+                <p>Nom: {_props.product.name}</p>
+                <p>Fournisseur: {_props.product.brand}</p>
+                {/* <p>Couleur: {}</p>
+                <p>Taile: {}</p> */}
+                <p>Quantité disponible: {_props.product.quantityAvailable}</p>
                 <p>Prix: {_props.product.price}</p>
             </div>
 

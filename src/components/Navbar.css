@@ -25,3 +25,8 @@
 #nav-btn-menu {
   margin-right: auto;
 }
+
+.navbar-menu-link {
+  color: black;
+  text-decoration: none;
+}

@@ -10,7 +10,6 @@ interface ProfileProps {
 export function Profile(_props: ProfileProps) {
     const navigate = useNavigate();
 
-    let isValidUser: boolean = _props.currentUser !== undefined ? true : false;
 
     return (
         <div className='Profile'>

@@ -61,7 +61,6 @@ function App() {
             
           <Routes>
             <Route path="/" element={<Accueil/>} />
-            <Route path="/tests" element={<Tests />} /> 
 
             <Route path="/catalogue" element={<Catalogue />} />
             
@@ -72,16 +71,17 @@ function App() {
             <Route path="/confirmation/:totalPrice" element={<Confirmation/>}/>
             <Route path="/login" element={<Login setCurrentUser={setCurrentUser}/>}/>
             <Route path="/register" element={<Register/>}/>
-            <Route path="/verification-code" element={<Verification/>}/>
-            <Route path="/password-change" element={<PasswordChange/>}/>
+            <Route path="/verification-code" element={<Verification setCurrentUser={handleSetCurrentUser} />}/>
+            <Route path="/password-change" element={<PasswordChange   currentUser={currentUser} />}/>
             <Route path="/profile" element={<Profile setCurrentUser={setCurrentUser} currentUser={currentUser} />}/>
-            
             
             <Route path="/db-management" element={<DBManagement currentUser={currentUser} />}/>
 
             
-            <Route path="/page1" element={<Page1/>} />
-            <Route path="/page2" element={<Page2/>} />
+            {/* <Route path="/tests" element={<Tests />} />  */}
+            {/* <Route path="/page1" element={<Page1/>} /> */}
+            {/* <Route path="/page2" element={<Page2/>} /> */}
+            
             <Route path="*" element={<NotFound/>} />
           </Routes>
 

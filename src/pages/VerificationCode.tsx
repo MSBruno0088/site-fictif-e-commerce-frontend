@@ -1,26 +1,42 @@
 
 import { useState } from 'react';
 import './VerificationCode.css'
-import { Link } from 'react-router-dom';
+import {  useNavigate } from 'react-router-dom';
+import { usersRepository } from '../api/UsersRepository';
+import type { User } from '../api/entities/User';
 
 
-export function Verification() {
+interface VerificationCodeProps {
+    setCurrentUser: (user: User | undefined)=>void;
+}
+export function Verification(_props: VerificationCodeProps) {
 
-    const [canChangePassword, setCanChangePassword] = useState<boolean>(false);
-    const [userInputCode, setUserInputCode] = useState<string>("");
     
-    // this logic should not be handled here
-    // the code should be sent to the "server side"
-    // and then validated there, if it was a positive allow to change the password
+    const [inputEmail, setEmail] = useState<string>("");
+    const [InputCode, setUserInputCode] = useState<string>("");
+    
+
+
+    const navigate = useNavigate();
     
     const code = "123456"; 
+    
+    const handleUserCode = ()=> {
+        
+        usersRepository.getAllUsers().then((_users)=>{
+        
+            if (_users === undefined)
+                return;
+            // console.log(_users);
 
-    const handleUserCode = (userCode: string)=> {
-        if (userCode === code) {
-            // go to change password page 
-            setCanChangePassword(true);
-        }
-        else setCanChangePassword(false)
+            _users.forEach((_user)=> {
+
+                if (_user.email === inputEmail && InputCode === code) {
+                    _props.setCurrentUser(_user); 
+                    navigate("/password-change");
+                }
+            });
+        });
     }
 
 
@@ -32,18 +48,23 @@ export function Verification() {
 
                 <p>Un code de vérification a été envoyé à votre addresse mail</p>
                 
+                
+                <label htmlFor="">Email</label>
+                <input placeholder='moi@exemple.com' size={40} maxLength={40} id="userEmail" type="text" 
+                    value={inputEmail}
+                    onChange={(e)=>{setEmail(e.target.value)}}
+                />
+                
                 <label htmlFor="">Code</label>
-                <input placeholder='123456' maxLength={6} id="userCode" type="text" onChange={(e)=>{setUserInputCode(e.target.value)}}/>
+                <input placeholder='123456' maxLength={6} id="userCode" type="text" 
+                    value={InputCode}
+                    onChange={(e)=>{setUserInputCode(e.target.value)}}
+                
+                />
                 
                 <div className='form-butons'>
-                    <button className='btn btn-primary' onClick={()=>handleUserCode(userInputCode)}>Verifier</button>
+                    <button className='btn btn-primary' onClick={()=>handleUserCode()}>Verifier</button>
                     
-                    {
-                        canChangePassword&& 
-                        <Link to="/password-change">
-                            <button className='btn btn-primary'>changer le mot de passe</button>
-                        </Link>
-                    }
                 </div>
             </div>
         </div>

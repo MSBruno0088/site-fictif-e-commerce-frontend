@@ -1,7 +1,7 @@
 
 // import React, { FC, useEffect,Fragment, useState } from 'react';
 // import Loading from '../Loading/Loading';
-import type { FC } from 'react';
+// import type { FC } from 'react';
 import './Footer.css';
 
 
@@ -10,7 +10,7 @@ interface FooterProps {
 }
 
 
-export function Footer(){
+export function Footer(_props: FooterProps){
 
   return (
     <footer className="footer">

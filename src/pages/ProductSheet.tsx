@@ -1,8 +1,8 @@
 
 import './ProductSheet.css'
 import { ImageContainer } from '../components/ImageContainer'
-import { CatalogItemDisplay } from '../components/CatalogItemDisplay';
-import { Link,  useParams } from 'react-router-dom';
+// import { CatalogItemDisplay } from '../components/CatalogItemDisplay';
+import { useParams } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import type { Product } from '../api/entities/Product';
 import { productsRepository } from '../api/ProductsRepository';
@@ -27,7 +27,6 @@ export function ProductSheet(_props: ProductSheetProps) {
     // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/Number
     const pId = productId !== undefined ? Number(productId) : 0;
     
-
     useEffect(()=>{
         console.log("id: "+pId );
 
@@ -47,10 +46,10 @@ export function ProductSheet(_props: ProductSheetProps) {
     },[]);
 
 
-    // examples
-    let categories = ["Homme", "Femmme", "Jeunes", "Enfants"];
-    let couleurs = ["rouge", "bleu", "jaune", "violet"];
-    let tailes = ["XS", "S", "M", "L", "XL"]
+    // // examples
+    // let categories = ["Homme", "Femmme", "Jeunes", "Enfants"];
+    // let couleurs = ["rouge", "bleu", "jaune", "violet"];
+    // let tailes = ["XS", "S", "M", "L", "XL"]
     
     
     
@@ -63,10 +62,10 @@ export function ProductSheet(_props: ProductSheetProps) {
             
                 <span className='fiche-infos'>
                     <p>Nom: {product?.name} </p>
-                    <p>Fourniseur: {product?.brand} </p>
-                    <p>Categories: {categories.map((e)=>e+", ")}</p>
-                    <p>Couleurs: {couleurs.map((c)=>c+" ,")} </p>
-                    <p>Tailles:   </p>
+                    <p>Fournisseur: {product?.brand} </p>
+                    {/* <p>Categories: {categories.map((e)=>e+", ")}</p>
+                    <p>Couleurs: {couleurs.map((c)=>c+" ,")} </p> */}
+                    {/* <p>Tailles:   </p>
                     <p> {
                             tailes.map((taile, index)=> 
                             <span style={{margin: "0.4em"}} key={index}>
@@ -76,10 +75,11 @@ export function ProductSheet(_props: ProductSheetProps) {
 
                             </span>)
                         }
-                    </p>
+                    </p> */}
 
-                    <p>Discription: Lorem, ipsum dolor sit amet consectetur adipisicing elit. Corporis, ab repellendus, ea quaerat id laboriosam fugiat eos autem placeat, illo nemo. Unde praesentium repellat nesciunt autem ut et corrupti quasi?</p>
-
+                    {/* <p>Discription: Lorem, ipsum dolor sit amet consectetur adipisicing elit. Corporis, ab repellendus, ea quaerat id laboriosam fugiat eos autem placeat, illo nemo. Unde praesentium repellat nesciunt autem ut et corrupti quasi?</p> */}
+                    
+                    <p>quantité disponible: {product?.quantityAvailable}</p>
                     <p style={{fontSize:"1.6em"}}>Prix: {product?.price} </p>
 
                     <div className='fiche-info add-to-cart-button'>
@@ -94,16 +94,16 @@ export function ProductSheet(_props: ProductSheetProps) {
 
                                 
                                 if (product === undefined){
-                                    console.error("ERROR: product is undefined what the hell!!!")
+                                    console.error("ERROR: product is undefined")
                                     return;
                                 }
                                 if (_props.currentUser === undefined) {
-                                    console.error("ERROR: user is undefined what the fuck!!!!");
-                                    setModalMessage("utilisateur est invalide");
+                                    console.error("ERROR: user is undefined");
+                                    setModalMessage("connectez-vous pour ajouter au panier");
                                     return;
                                 }
                                 if (_props.currentUser.cart === undefined) {
-                                    console.error("ERROR: user cart is undefined what the hack!!!!");
+                                    console.error("ERROR: user cart is undefined");
                                     return;
                                 }
                                 
@@ -159,9 +159,9 @@ export function ProductSheet(_props: ProductSheetProps) {
                 </span>
             </div>
 
-            <h3>Produits que vous pouriez aimer</h3>
+            {/* <h3>Produits que vous pouriez aimer</h3>
             <span style={{display: "flex"}} >
-{/* 
+
                 {
                     produits.map((_num, index) =>
                         
@@ -175,8 +175,8 @@ export function ProductSheet(_props: ProductSheetProps) {
                             
                         </Link>
                     )
-                } */}
-            </span>
+                }
+            </span> */}
 
         </div>
     ) 

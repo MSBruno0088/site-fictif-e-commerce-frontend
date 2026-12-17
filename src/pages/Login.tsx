@@ -1,7 +1,6 @@
 import { useState } from "react"
 import "./Login.css"
 import { Link, useNavigate } from "react-router-dom"
-import React from "react";
 import type { User } from "../api/entities/User";
 import { usersRepository } from "../api/UsersRepository";
 
@@ -13,7 +12,8 @@ export function Login(_props:LoginProps) {
     // https://www.geeksforgeeks.org/reactjs/reactjs-usenavigate-hook/
     const navigate = useNavigate();
 
-    const [passwordInputType, setPasswordInputType] = useState<string>("password")
+    const [passwordInputType, setPasswordInputType] = useState<string>("password");
+    const [status, setStatus] = useState<string[]>(["",""]);
 
     const togglePasswordInputType = ()=>{
         if (passwordInputType === "password")
@@ -39,6 +39,10 @@ export function Login(_props:LoginProps) {
                     <label className="form-check-label" htmlFor="checkDefault">afficher le mot de passe</label>
                 </div>
                 
+                <div style={{color: status[0]}}>
+                    {status[1]}
+                </div>
+
                 <div className="login-butons">
                     
                     <Link to={"/register"}>
@@ -55,20 +59,29 @@ export function Login(_props:LoginProps) {
                         let email = emailInput.value;
                         let password = passwordInput.value;
                         
-                        console.log("email: "+email+" password: "+password);
+                        // console.log("email: "+email+" password: "+password);
+
+                        setTimeout(()=>{
+                            setStatus(["", ""]);
+                        }, 1500);
                         
                         usersRepository.login(email, password).then((user)=>{
                             
                             if (user !== undefined) {
                                 
                                 _props.setCurrentUser(user);
-                                console.log("you are logged in");
+                                console.log("you are logged in");                                
                                 console.log("name: "+user.name+" id: "+user.id);
+
+                                setStatus(["green", "vous êtes connécté"]);
                                 
-                                navigate("/");
+                                setTimeout(()=>{
+                                    navigate("/");
+                                }, 500);
                             }
                             else {
                                 console.log("failed to sign in");
+                                setStatus(["red","login échoué"])
 
                                 navigate("/login");
                             }

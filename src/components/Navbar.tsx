@@ -3,8 +3,6 @@ import './Navbar.css';
 import { Dropdown } from './Dropdown';
 import { Link, useNavigate } from 'react-router-dom';
 import type { User } from '../api/entities/User';
-import { ModalAbstraction } from './ModalAbstraction';
-import { ModalTrigger } from './ModalTrigger';
 import { Profile } from '../pages/Profile';
 
 interface NavbarProps {
@@ -27,45 +25,47 @@ export function Navbar(_props: NavbarProps) {
       <div className="navbar-butons-container">
         
           <Dropdown name='Menu' id="nav-btn-menu" elements= {[
-            <Link to={"/"}>
+            <Link to={"/"}  className='navbar-menu-link'>
               <div>Accueil</div>
             </Link>,
-            <Link to={"/catalogue"}>
+            <Link to={"/catalogue"}  className='navbar-menu-link'>
                 <div>Catalogue</div>
             </Link>,
-              
-            <Link to={"/commande"}>
-                <div>Commande</div>
-            </Link>,
 
-            <Link to={"/confirmation"}>
-                <div>Confirmation</div>
-            </Link>,
-              
-            <Link to={"/login"}>
+            <Link to={"/login"}  className='navbar-menu-link'>
                 <div>Login</div>
             </Link>,
               
-            <Link to={"/register"}>
-                <div>Registrer</div>
-            </Link>,
-            
-            <Link to={"/verification-code"}>
-                <div>Code de verification</div>
-            </Link>,
-            
-            <Link to={"/password-change"}>
-                <div>Changer mot de passe</div>
-            </Link>,
-            
-            
-            <Link to={"/db-management"}>
-              <div>Data Management</div>
+            <Link to={"/register"} className='navbar-menu-link'>
+                <div>S'inscrire</div>
             </Link>,
 
-            <Link to={"/tests"}>
-              <div>Tests</div>
-            </Link>,
+            
+            // <Link to={"/confirmation"}>
+            //     <div>Confirmation</div>
+            // </Link>,
+              
+            // <Link to={"/commande"}>
+            //     <div>Commande</div>
+            // </Link>,
+            
+            
+            // <Link to={"/verification-code"}>
+            //     <div>Code de verification</div>
+            // </Link>,
+            
+            // <Link to={"/password-change"}>
+            //     <div>Changer mot de passe</div>
+            // </Link>,
+            
+            
+            // <Link to={"/db-management"}>
+            //   <div>Data Management</div>
+            // </Link>,
+
+            // <Link to={"/tests"}>
+            //   <div>Tests</div>
+            // </Link>,
             
           ]}/>
 

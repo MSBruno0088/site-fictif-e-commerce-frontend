@@ -1,7 +1,5 @@
 import type React from 'react'
 import './ModalAbstraction.css'
-import type { CSSProperties } from 'react'
-import { createPortal } from 'react-dom';
 
 interface ModalAbstractionProps {
     triggerId: string,

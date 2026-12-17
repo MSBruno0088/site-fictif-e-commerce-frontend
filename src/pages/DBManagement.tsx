@@ -8,8 +8,6 @@ import type { Product } from "../api/entities/Product";
 import { usersRepository } from "../api/UsersRepository";
 import { productsRepository } from "../api/ProductsRepository";
 import { ModalTrigger } from "../components/ModalTrigger";
-import { ModalAbstraction } from "../components/ModalAbstraction";
-import { DBMProductEditiingModal } from "../components/DBMProductEditiingModal";
 import { DBMProductDisplay } from "../components/DBMProductDisplay";
 import { DBMUserDisplay } from "../components/DBMUserDisplay";
 import { DBMProductAddingModal } from "../components/DBMProductAddingModal";
@@ -61,16 +59,16 @@ export function DBManagement(_props: DBManagementProps) {
         isValidUser = true;
     
 
-    // useEffect(()=>{
-    //     if (!isValidUser){
-    //         console.log("INVALID USER! user is undefined");
-    //         navigate("/");
-    //     }
-    //     if (_props.currentUser?.role !== "manager"){
-    //         console.log("INVALID USER! your are not a manager");
-    //         navigate("/");
-    //     }
-    // },[]);
+    useEffect(()=>{
+        if (!isValidUser){
+            console.log("INVALID USER! user is undefined");
+            navigate("/");
+        }
+        if (_props.currentUser?.role !== "manager"){
+            console.log("INVALID USER! your are not a manager");
+            navigate("/");
+        }
+    },[]);
     
     return (
         <div className="DBManagement">

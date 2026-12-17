@@ -4,7 +4,7 @@ import "../pages/DBManagement.css"
 
 import { ModalAbstraction } from "./ModalAbstraction";
 import { usersRepository } from "../api/UsersRepository";
-import { Cart } from "../pages/Cart";
+// import { Cart } from "../pages/Cart";
 
 
 

@@ -4,8 +4,6 @@ import App from './App.tsx'
 
 import { BrowserRouter } from 'react-router-dom'
 import { StrictMode } from 'react';
-import { usersRepository } from './api/UsersRepository.ts';
-import { productsRepository } from './api/ProductsRepository.ts';
 
 
 // USERS

@@ -1,7 +1,7 @@
 import './Cart.css'
 
 import { PanierItemDisplay } from '../components/CartItemDisplay'
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import type { User } from '../api/entities/User';
 import type { Product } from '../api/entities/Product';
@@ -21,7 +21,6 @@ export function Cart( _props :CartProps) {
     const [products, setProducts] = useState<Product[]>([]);
     const [checkedProductsState, setCheckedProductsState] = useState<boolean[]>([]);
 
-    const navigate = useNavigate();
 
     const handleCheckedOnChange = (checkedIndex: number, newValue: boolean)=>{
         var temp = [...checkedProductsState];
@@ -50,8 +49,10 @@ export function Cart( _props :CartProps) {
                 if (_props.currentUser === undefined)
                     return;
 
+                
                 _props.currentUser.cart.map((cartProductId)=>{
-                    if (_product.id === cartProductId) {
+
+                    if (_product.id === cartProductId && _product.quantityAvailable > 0) {
                         temp.push(_product);
                     }
                 });
@@ -88,7 +89,6 @@ export function Cart( _props :CartProps) {
     // runs infinitly
     useEffect(()=>{
         calculatePrice();
-
     });
 
     return (
@@ -106,38 +106,44 @@ export function Cart( _props :CartProps) {
                         }}
                     />
                     <label className="form-check-label" htmlFor="selectAll">
-                        Select all
+                        Tout sélectionner
                     </label>
                 </div>
             
                 <div className='delete-option'>
                     {/* DELTE BUTTON */}
                     <button className='btn btn-danger'
-                        onClick={()=>{
+                        onClick={()=>{    
                             if (_props.currentUser === undefined) {
                                 console.log("user is undefined, nothing has been deleted");
                                 return;
                             }
-                            
-                            let tempCart = [..._props.currentUser.cart]
-                            
+
+                            let idsToDelete: number[] = [];
+
                             checkedProductsState.map((_value, _index)=>{
-                                if (_value === true && _props.currentUser !== undefined) {
-                                    tempCart.splice(_index, 1);
-                                    
-                                    
-                                } 
+                                if (_value === true && products[_index] !== undefined) {
+                                    idsToDelete.push(products[_index].id!);
+                                }
                             })
+
+                            let tempCart = _props.currentUser.cart.filter((_cartProductId)=>{
+                                if (idsToDelete.includes(_cartProductId)) {
+                                    return false;
+                                }
+
+                                return true;
+                            });
+
                             _props.currentUser.cart = tempCart;
 
                             usersRepository.updateUser(_props.currentUser);
-                            
+
                             // reload the products
                             loadCartProducts();
-
                         }}
                     >
-                        Delete
+                        Supprimer
                     </button>
                 </div>
 

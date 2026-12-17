@@ -87,7 +87,7 @@ export function Register(_props: RegisterProps) {
                         let confirmPassword = confirmPasswordInput?.value;
 
                         // validation
-                        if (name.length > 20){
+                        if (name.length > 40){
                             setMessage("le nom est trop grand");
                             return;
                         }
@@ -129,7 +129,7 @@ export function Register(_props: RegisterProps) {
 
                         navigate("/");
 
-                    }}>Me registrer</button>
+                    }}>S'inscrire</button>
 
                 </div>
             </div>

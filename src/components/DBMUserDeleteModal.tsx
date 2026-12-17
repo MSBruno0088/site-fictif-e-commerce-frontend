@@ -1,5 +1,5 @@
 import type { User } from "../api/entities/User";
-import { productsRepository } from "../api/ProductsRepository";
+// import { productsRepository } from "../api/ProductsRepository";
 import { usersRepository } from "../api/UsersRepository";
 import { ModalAbstraction } from "./ModalAbstraction";
 

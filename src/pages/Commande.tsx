@@ -4,6 +4,7 @@ import type { User } from "../api/entities/User";
 import { useEffect, useState } from "react";
 import type { Product } from "../api/entities/Product";
 import { productsRepository } from "../api/ProductsRepository";
+import { usersRepository } from "../api/UsersRepository";
 
 interface CommandeProps {
     currentUser?: User;
@@ -84,6 +85,9 @@ export function Commande(_props: CommandeProps) {
 
     useEffect(()=>{
         calculatePrice();
+        if (_props.currentUser === undefined) {
+            navigate("/login");
+        }
     });
 
     return (
@@ -110,7 +114,7 @@ export function Commande(_props: CommandeProps) {
                         onChange={(e)=>setAddresse(e.target.value)}
                     />
                 
-                    <p>Methode de payment:</p>
+                    <p>Méthode de paiement:</p>
                     <div className="options-de-payment" style={{display: "flex",gap: "1em"}}>
                         
                         <div className="form-check">
@@ -162,7 +166,7 @@ export function Commande(_props: CommandeProps) {
                                 }, 1500)
 
                                 if (addresse.length <= 5) {
-                                    setStatus(["red", "le votre addrese est trop court, 6 characters minimum"]);
+                                    setStatus(["red", "le votre adresse est trop court, 6 caractères minimum"]);
                                     return;
                                 }
                                 if (iban.length <= 5) {
@@ -176,6 +180,37 @@ export function Commande(_props: CommandeProps) {
                                     setStatus(["red", "le votre iban n'est pas valide, il faut un chiffre"]);
                                     return;
                                 }
+
+                                productsToOrder.map((_product)=>{
+                                    if (_product.quantityAvailable > 0) {
+                                        _product.quantityAvailable -= 1;
+
+                                        productsRepository.updateProduct(_product);
+                                    }
+                                    else {
+                                        return;
+                                    }
+                                    
+                                    // Remove product from user's cart
+                                    if (_props.currentUser ===  undefined)
+                                        return;
+                                    if (_props.currentUser.cart === undefined)
+                                        return;
+                                    
+                                    let updatedCart = _props.currentUser.cart.filter((_pId)=>{
+                                        if (_pId === _product.id)
+                                            return false;
+
+                                        return true;
+                                    });
+
+                                    _props.currentUser.cart = updatedCart;  
+                                    usersRepository.updateUser(_props.currentUser);
+
+                                
+                                });
+
+                                
 
                                 navigate("/confirmation/"+totalPrice);
 
